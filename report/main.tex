@@ -88,23 +88,42 @@ Because the outcome is logged, $\beta$ is a semi-elasticity with respect to a on
 Table~\ref{tab:baseline} reproduces the authors' four baseline specifications, adding groups of controls cumulatively. The coefficients, sample sizes and reported conventional standard errors match Table~3 of \cite{zhou2026} to rounding accuracy. The fully controlled point estimate is $-1.0760$. The original style standard error is $0.2490$; a firm-clustered alternative gives $0.4159$, illustrating the importance of allowing disturbances to be correlated over time within each company. With clustering, the coefficient remains statistically different from zero at conventional levels ($p=0.0097$), although inference is less precise.
 
 \begin{table}[htbp]
-\centering\small
+\centering\footnotesize
 \begin{threeparttable}
-\caption{Baseline two-way fixed-effects regression (replication of Table 3)}
+\caption{Baseline regression: replication of the authors' Table 3}
 \label{tab:baseline}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{0.91}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
- & (1) & (2) & (3) & (4) \\
+Dependent variable: $\Shadowbank$ & (1) & (2) & (3) & (4) \\
 \midrule
-$\PreFin\times\Post$  & $-1.3669$ & $-1.0523$ & $-1.0453$ & $-1.0760$ \\
-Conventional SE & $(0.2446)$ & $(0.2494)$ & $(0.2487)$ & $(0.2490)$ \\
-Number of controls & 0 & 2 & 5 & 8 \\
-Firm/year FE & Yes & Yes & Yes & Yes \\
+$\PreFin\times\Post$ & $-1.367^{***}$ & $-1.052^{***}$ & $-1.045^{***}$ & $-1.076^{***}$ \\
+ & $(0.245)$ & $(0.249)$ & $(0.249)$ & $(0.249)$ \\
+FirmAge & & $0.321^{*}$ & $0.353^{**}$ & $0.404^{**}$ \\
+ & & $(0.175)$ & $(0.176)$ & $(0.177)$ \\
+Lev & & $0.882^{***}$ & $0.935^{***}$ & $0.894^{***}$ \\
+ & & $(0.066)$ & $(0.071)$ & $(0.072)$ \\
+ROA & & & $-0.535^{**}$ & $-0.398$ \\
+ & & & $(0.252)$ & $(0.257)$ \\
+ROE & & & $0.215^{**}$ & $0.170^{*}$ \\
+ & & & $(0.102)$ & $(0.102)$ \\
+ATO & & & $-0.242^{***}$ & $-0.249^{***}$ \\
+ & & & $(0.035)$ & $(0.036)$ \\
+Cashflow & & & & $-0.746^{***}$ \\
+ & & & & $(0.128)$ \\
+Growth & & & & $0.063^{***}$ \\
+ & & & & $(0.020)$ \\
+Top1 & & & & $0.046$ \\
+ & & & & $(0.130)$ \\
+\midrule
+Firm fixed effects & Yes & Yes & Yes & Yes \\
+Year fixed effects & Yes & Yes & Yes & Yes \\
 Observations & 28,665 & 27,694 & 27,572 & 27,570 \\
 \bottomrule
 \end{tabular}
-\begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} Re-estimated in Python on the authors' prepared panel with the original 1st/99th-percentile winsorization. Conventional SEs replicate the article; firm-clustered SE for (4) is $0.4159$. Columns (2)--(4) add two, three and three further controls, respectively. Significance of the baseline estimate does not establish causality.
+\begin{tablenotes}[flushleft]\scriptsize
+\item \textit{Notes:} Own Python replication of the authors' baseline fixed-effects specifications. Coefficients and \emph{conventional (unclustered)} standard errors in parentheses, rounded to three decimal places. A small third-decimal difference for FirmAge in (4) reflects numerical reproduction ($0.404$ versus $0.405$ in the printed paper). $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$ (two-sided). Firm-clustered inference for the main coefficient is reported in Table~\ref{tab:extensions}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -156,21 +175,28 @@ The sample and eight controls are held constant; both models use firm-clustered 
 \begin{table}[htbp]
 \centering\small
 \begin{threeparttable}
-\caption{Original coefficient and exposure-trend robustness checks}
+\caption{Exposure-trend extension and sample-window robustness}
 \label{tab:extensions}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{5.2pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
- & Baseline & With trend & 2014--19 & Excl. 2018 \\
+ & (1) Baseline & (2) Trend & (3) 2014--19 & (4) No 2018 \\
 \midrule
-$\PreFin\times\Post$ & $-1.0760$ & $-0.2110$ & $-0.6533$ & $-1.1685$ \\
-Firm-clustered SE & $(0.4159)$ & $(0.5502)$ & $(0.4268)$ & $(0.4550)$ \\
+$\PreFin\times\Post$ & $-1.076^{***}$ & $-0.211$ & $-0.653$ & $-1.169^{**}$ \\
+ & $(0.416)$ & $(0.550)$ & $(0.427)$ & $(0.455)$ \\
+$\PreFin\times(t-2014)$ & & $-0.152$ & & \\
+ & & $(0.096)$ & & \\
+\midrule
+Controls (eight) & Yes & Yes & Yes & Yes \\
+Firm fixed effects & Yes & Yes & Yes & Yes \\
+Year fixed effects & Yes & Yes & Yes & Yes \\
 Observations & 27,570 & 27,570 & 15,687 & 24,573 \\
-Eight controls; firm/year FE & Yes & Yes & Yes & Yes \\
-Exposure-related linear trend & No & Yes & No & No \\
+Firms & 3,008 & 3,008 & 3,008 & 3,008 \\
 \bottomrule
 \end{tabular}
 \begin{tablenotes}[flushleft]\footnotesize
-\item \textit{Notes:} The first two columns keep an identical estimation sample; the last two assess the time-window sensitivity of the original model. Standard errors clustered by firm; the baseline and trend-model two-sided $p$-values are $0.0097$ and $0.7014$.
+\item \textit{Notes:} Own Python regressions. \emph{Firm-clustered} standard errors in parentheses for all four columns. Two-sided tests using a firm-cluster degrees-of-freedom approximation. $^{***}p<0.01$, $^{**}p<0.05$, $^{*}p<0.10$. Columns (1) and (2) use an identical sample; columns (3)--(4) modify the observation window. Failure to reject zero in (2) is not proof of zero treatment effect.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
