@@ -60,7 +60,7 @@ def plot(df, path, title, se_col, subtitle):
     ax.set_xticklabels([str(int(xi)) for xi in x])
     ax.set_xlabel("Years relative to 2018 (2017 omitted)")
     ax.set_ylabel("Corporate shadow banking: exposure coefficient")
-    ax.set_title(title)
+    ax.set_title(title, pad=33, fontsize=14)
     ax.text(0.5, 1.01, subtitle, transform=ax.transAxes, ha="center",
             va="bottom", fontsize=9, color="0.35")
     ax.grid(axis="y", alpha=0.15)
