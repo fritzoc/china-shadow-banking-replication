@@ -1,0 +1,3 @@
+test,coefficient,firm_clustered_se,p_value,observations,firms,years
+Exposure-dependent pre-policy linear trend,-0.4290,0.2300,0.0622,9273,2579,2014-2017
+Fake 2016 reform (pre-period only),-0.9313,0.5348,0.0817,9273,2579,2014-2017
