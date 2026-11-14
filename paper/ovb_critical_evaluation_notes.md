@@ -54,3 +54,24 @@ The trend's fitted coefficient is roughly **-0.152** (clustered SE about **0.096
 4. How could you improve the counterfactual construction without assuming a common linear trend through the post-policy period?
 
 The course asks students to write the analytical report themselves. These notes are learning aids, not report prose.
+
+
+## Pre-regulation-only checks (avoid estimating the trend on post-policy outcomes)
+
+The original exposure-trend sensitivity is useful but uses outcomes after 2018 to fit the trend, so it can absorb some actual policy response. To address that specific concern, estimate differential trends **only for 2014–2017**:
+
+```powershell
+git pull origin main
+.\.venv\Scripts\python.exe src\check_preperiod_only.py
+```
+
+On the author's prepared dataset, preserving full-sample winsorization cuts and all baseline controls, firm/year fixed effects, and firm-clustered standard errors:
+
+| Pre-policy-only diagnostic | Coefficient | Firm-clustered SE | p-value | Observations |
+|---|---:|---:|---:|---:|
+| Exposure × linear time (2014–2017) | −0.4290 | 0.2300 | 0.0622 | 9,273 |
+| Exposure × fake post-2016 (2014–2017) | −0.9313 | 0.5348 | 0.0817 | 9,273 |
+
+These estimates provide **suggestive**, not 5%-significant, evidence of differential pre-reform dynamics, with only four annual observations per firm at most and 2,579 firms represented in the estimation sample. The artificial 2016 cutoff is a diagnostic, not a plausible policy event. Contrast their limited precision with the joint 2017-reference event-study p-value of about 0.031, noting the latter was fit to the full sample.
+
+Do not infer that the difference in policy coefficients between trend and no-trend models is a causal bias estimate.
