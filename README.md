@@ -19,9 +19,9 @@ Check OLAT's exact filename instructions before submitting.
 
 Source: [authors' Mendeley Data replication package](https://data.mendeley.com/datasets/ycx44tkfh3/1).
 
-1. Download and extract `Replicationpackage.rar` from the authors' data repository.
-2. Copy `Replicationpackage/Analysis_Data/Analysis_Data.dta` to **`data/Analysis_Data.dta`** in this project.
-3. Keep source datasets local. **Never commit datasets, archives or the publisher PDF.** The upstream data involve CSMAR/Wind and redistribution permissions should be checked.
+The repository currently contains `data/Analysis_Data.dta`, `data/rebuilt_Analysis_Data.dta`, and 19 `.dta` files under `data/raw/`, committed by the student to this **private** repository. The replication package is also available from the authors' Mendeley Data link above.
+
+**Data access warning:** Privacy of this GitHub repository does not itself establish that redistribution is authorized. The upstream datasets may include third-party CSMAR/Wind material; verify reuse and sharing terms before inviting collaborators or changing visibility. Do not make this repository public with data attached. Deleting tracked data from a future commit does not remove them from Git history; use a separate public code-only repository for the public website if needed. Keep the publisher PDF and original archive out of this repository.
 
 The baseline script uses the authors' **prepared** Stata dataset. We also independently **reconstructed the prepared dataset from the 19 files supplied in the authors' Raw_Data folder** using `src/rebuild_from_raw.py`; all 25 published output variables matched to within 0.000002. The starting `rawdata.dta` is already sample-selected, so this does not recreate extraction from the original CSMAR/Wind database exports.
 
