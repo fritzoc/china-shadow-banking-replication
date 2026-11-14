@@ -1,0 +1,13 @@
+metric,value
+original_coefficient,-1.07602329
+original_conventional_se,0.24895500
+observations,27570
+firms,3008
+placebo_reps,1000
+random_seed_numpy,123
+mean_placebo_coefficient,-0.0062
+sd_placebo_coefficient,0.1443
+min_placebo_coefficient,-0.4641
+max_placebo_coefficient,0.4633
+extreme_placebos,0
+empirical_two_sided_p_plus_one,0.000999
