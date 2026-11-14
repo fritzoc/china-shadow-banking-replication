@@ -77,17 +77,17 @@ def plot_distribution(draws, obs_coef, out_path, reps):
     fig, ax = plt.subplots(figsize=(9, 5.6))
     xgrid = np.linspace(min(-1.25, obs_coef - .12), 1.25, 500)
     kde = stats.gaussian_kde(draws["placebo_coefficient"])
-    ax.plot(xgrid, kde(xgrid), linewidth=2, label="Density of placebo coefficients")
+    ax.plot(xgrid, kde(xgrid), linewidth=2, label="kdensity of estimates")
     ax.axvline(obs_coef, color="black", linestyle="--", linewidth=1.8,
                label=f"Actual coefficient: {obs_coef:.3f}")
     ax.axvline(0, color="gray", linewidth=1)
     ax.set_xlim(xgrid[0], xgrid[-1])
-    ax.set_xlabel("Estimated coefficient")
-    ax.set_ylabel("Density")
+    ax.set_xlabel("Coefficients")
+    ax.set_ylabel("kdensity")
     ax2 = ax.twinx()
     ax2.scatter(draws["placebo_coefficient"], draws["p_value"],
-                s=9, alpha=.38, color="firebrick", label="Placebo p-values")
-    ax2.set_ylabel("Individual regression p-value")
+                s=9, alpha=.38, color="firebrick", label="P Value")
+    ax2.set_ylabel("P Value")
     ax2.set_ylim(0, 1.05)
     ax.set_title("Figure 2 — pooled firm-year placebo permutation test", pad=35)
     ax.text(.5, 1.01, f"{reps:,} shuffles of PreFin_Post; firm and year FE + controls",
