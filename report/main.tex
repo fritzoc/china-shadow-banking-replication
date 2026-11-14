@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+
+% UZH Empirical Methods -- Problem Set 3 (HS 2026)
+% Editable LaTeX scaffold. Technical content is populated; substantive
+% discussion must be written by the student, per assignment instructions.
+\usepackage[margin=2.35cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,threeparttable}
+\usepackage{graphicx}
+% Overleaf ZIP uses figures/; the GitHub repo keeps the same PNGs in ../results/.
+\graphicspath{{figures/}{../results/}}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage{setspace}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.40em}
+\setlist{nosep,leftmargin=*}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black}
+
+% Replace each grey writing prompt with your OWN paragraph(s). These prompts
+% are guides, not text to submit. They also make remaining work easy to spot.
+\newcommand{\yourtext}[1]{\par\begingroup\color{gray!80!black}\itshape\small
+  [WRITE IN YOUR OWN WORDS --- #1]\par\endgroup}
+\newcommand{\PreFin}{\mathrm{PreFin}}
+\newcommand{\Post}{\mathrm{Post}}
+\newcommand{\Shadowbank}{\mathrm{Shadowbank}}
+
+\title{\vspace{-1.55cm}\textbf{Does Financial Regulation Inhibit Corporate Shadow Banking?}\\
+       \large Replication, Critical Evaluation, and Extension}
+\author{\textbf{[Insert group members]}\\
+        University of Zurich --- Empirical Methods, HS 2026}
+\date{[Submission date]}
+
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+% The assignment asks for 5--7 pages and five substantive parts.
+% Suggested writing allocation (roughly 1,100--1,400 words, depending on
+% figure/table size): Intro 150--180; Method 180--220; Results 240--300;
+% Evaluation 250--320; Extension + ideal design 250--320.
+
+\section{Introduction}
+\label{sec:introduction}
+\yourtext{About 150--180 words total. In your first 2--3 sentences, define
+  corporate shadow banking among non-financial Chinese firms and describe
+  the risk or regulatory concern. Explain what the April 2018 New
+  Regulations on Asset Management (NRAM) attempted to change; cite
+  \textbackslash cite\{zhou2026\}.}
+
+\yourtext{State Zhou et al.'s research question in one sentence and identify
+  their generalized difference-in-differences approach (firms differ in
+  pre-policy financialization rather than receiving randomly assigned
+  treatment). State their negative headline result.}
+
+\yourtext{Conclude with the purpose of YOUR project: raw-data reconstruction,
+  replication of Table 3 and Figures 1--2, and the sensitivity of the main
+  estimate to exposure-specific time trends. Explain the structure briefly.}
+
+\section{Methodology}
+\label{sec:methodology}
+
+The statistical specification to be explained is:
+\begin{equation}\label{eq:baseline}
+\Shadowbank_{it}=\alpha+\beta(\PreFin_i\times\Post_t)
+ +\boldsymbol X_{it}'\boldsymbol\gamma+\mu_i+\lambda_t+\varepsilon_{it}.
+\end{equation}
+
+\yourtext{About 180--220 words. Define the panel unit (firm i and year t),
+  2014--2023 sample, and \textit{continuous} treatment intensity.
+  \textbackslash mathrm\{PreFin\}\_i is the mean financial-assets-to-total-assets
+  ratio across available 2014--2017 firm-years; \textbackslash mathrm\{Post\}\_t
+  equals one from 2018. Explain what a negative coefficient means for a
+  0.10 increase in pre-policy financial exposure. Do not confuse a log-point
+  change with a percent change, or the treatment-intensity interaction with
+  a treatment dummy.}
+
+\yourtext{Define the dependent variable as the natural logarithm of entrusted
+  wealth management products plus entrusted loans plus private lending.
+  Mention eight controls (FirmAge, Lev, ROA, ROE, ATO, Cashflow, Growth,
+  Top1) and firm and year fixed effects. Explain conditional parallel trends
+  and the remaining threat from time-varying firm-level confounders.}
+
+\noindent\textbf{Data reconstruction checkpoint.}
+The raw-to-prepared-data audit uses 19 supplied raw Stata files. The resulting
+28,676 firm-year rows and 25 output variables match the authors' prepared
+dataset within $2\times10^{-6}$. The source file \texttt{rawdata.dta} already
+contains the selected firm-year sample.
+\yourtext{Briefly explain this audit in your own words. Decide whether to
+  discuss the authors' treatment of missing shadow-banking components as
+  zero here or in the critical evaluation.}
+
+\section{Main Replication Results}
+\label{sec:results}
+\yourtext{About 240--300 words distributed around the table and figures.
+  Introduce Table~\ref{tab:baseline}; summarize how the four columns add
+  control variables; and discuss the magnitude and statistical precision
+  of Column 4, which reproduces the original $-1.076$ coefficient.}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Replication of Zhou et al. (2026), Table 3}
+\label{tab:baseline}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & (1) & (2) & (3) & (4) \\
+\midrule
+$\PreFin\times\Post$ & $-1.367$ & $-1.052$ & $-1.045$ & $-1.076$ \\
+Conventional SE      & $(0.245)$ & $(0.249)$ & $(0.249)$ & $(0.249)$ \\
+Control variables    & 0 & 2 & 5 & 8 \\
+Firm fixed effects  & Yes & Yes & Yes & Yes \\
+Year fixed effects  & Yes & Yes & Yes & Yes \\
+Observations         & 28,665 & 27,694 & 27,572 & 27,570 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Python replication using the authors' prepared panel.
+Conventional SEs shown to match the paper; firm-clustered SE for Column (4)
+is $0.4159$. Controls enter cumulatively: FirmAge and Lev in (2), ROA,
+ROE and ATO in (3), Cashflow, Growth and Top1 in (4).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.31\textheight,keepaspectratio]{figure1_authors_style.png}
+\caption{Figure 1 replication: event-study coefficients recentered by the
+2014--2016 coefficient average; confidence intervals follow the authors'
+conventional-SE approach. The 2017 interaction is omitted.}
+\label{fig:figure1}
+\end{figure}
+
+\yourtext{Explain Figure~\ref{fig:figure1}, including the omitted 2017
+  reference category and the additional plot normalization. Report that the
+  independent firm-clustered, 2017-reference joint pre-period test yields
+  $p=0.031$. Explain carefully why statistically significant pre-period
+  differences are a concern but do not mathematically prove causality is
+  absent.}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.31\textheight,keepaspectratio]{figure2_placebo.png}
+\caption{Figure 2 replication: placebo distribution from 1,000 observation-
+level permutations of $\PreFin\times\Post$. Dashed line: actual estimate
+$-1.076$. Red markers: individual placebo-regression $p$-values.}
+\label{fig:figure2}
+\end{figure}
+
+\yourtext{Explain Figure~\ref{fig:figure2}: none of 1,000 placebo coefficients
+  was as extreme as the original; corrected empirical permutation
+  $p\approx0.001$. Importantly, the replication Stata script permutes the
+  interaction across firm-years rather than assigning fictitious policy
+  dates to firms as the article's narrative suggests. Explain why the
+  placebo exercise therefore does not settle the parallel-trends question.}
+\FloatBarrier
+
+\section{Critical Evaluation}
+\label{sec:evaluation}
+\yourtext{About 250--320 words. Organize around \emph{identification},
+  \emph{measurement}, and \emph{inference}. Explain what parallel trends
+  requires when policy exposure is continuous. Refer to the joint
+  pre-period test ($p=0.031$) without treating it as a direct estimate of
+  the size of bias. Discuss possible 2017 regulatory changes noted in the
+  article as a concrete alternative explanation to investigate.}
+
+For a potentially omitted exposure-related trend $Z_{it}$, the OVB
+expression after residualizing on fixed effects and controls is:
+\begin{equation}\label{eq:ovb}
+\operatorname{Bias}(\widehat\beta)
+ =\delta\frac{\operatorname{Cov}(\widetilde D,\widetilde Z)}
+                 {\operatorname{Var}(\widetilde D)},\qquad
+D_{it}=\PreFin_i\times\Post_t.
+\end{equation}
+\yourtext{Apply Eq.~\ref{eq:ovb} explicitly: if more-exposed firms would
+  have had faster declines regardless of NRAM, what sign would you expect
+  for delta? What further sign assumption is needed about the residualized
+  covariance? Under those conditions, explain why the estimate could be
+  biased downward. The sign and magnitude are hypotheses, not proven.}
+
+\yourtext{Discuss the conventional versus firm-clustered SEs ($0.249$
+  versus $0.416$) and why serial correlation within firm matters. Note
+  that replacing missing components with zero is a substantive
+  measurement assumption: before replacement, AssetAmount had 20,562
+  missing entries and EntrustedLoan had 27,527. All-zero sums create 11
+  missing log-outcome observations.}
+
+\section{Extension, Robustness, and Ideal Strategy}
+\label{sec:extension}
+\yourtext{About 250--320 words. Motivate your own exposure-specific trend
+  extension: if firms entered 2018 with different pre-existing trends,
+  treating those paths as equal may be misleading. State clearly that this
+  is a sensitivity test, not a proven causal correction.}
+
+\begin{equation}\label{eq:extension}
+\Shadowbank_{it}=\alpha+\beta D_{it}
+ +\delta\bigl[\PreFin_i\times(t-2014)\bigr]
+ +\boldsymbol X_{it}'\boldsymbol\gamma
+ +\mu_i+\lambda_t+\varepsilon_{it}.
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Extension: allowing exposure-specific linear trends}
+\label{tab:extension}
+\small
+\begin{tabular}{lrr}
+\toprule
+ & Baseline & Exposure-trend model \\
+\midrule
+$\PreFin\times\Post$ & $-1.0760$ & $-0.2110$ \\
+Firm-clustered SE    & $(0.4159)$ & $(0.5502)$ \\
+$p$-value            & $0.0097$ & $0.7014$ \\
+Observations         & 27,570 & 27,570 \\
+Firm fixed effects  & Yes & Yes \\
+Year fixed effects  & Yes & Yes \\
+Eight controls      & Yes & Yes \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Both columns use the same sample. The additional
+linear trend is estimated from both pre- and post-2018 observations; it
+could absorb a gradually developing genuine reform effect.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\yourtext{Interpret Table~\ref{tab:extension}: the baseline estimate is
+  $-1.076$ ($p=0.0097$), versus $-0.211$ ($p=0.7014$) when allowing a
+  linear exposure trend. The null is not rejected in the second model;
+  this does not prove that the effect is zero. Explain why post-treatment
+  data used in fitting the trend complicate interpretation.}
+
+\noindent\textbf{Pre-regulation-only diagnostic evidence:}
+\begin{itemize}[topsep=1pt]
+  \item Exposure-specific 2014--2017 linear trend: coefficient $-0.4290$,
+        firm-clustered SE $0.2300$, $p=0.0622$.
+  \item Fictitious reform in 2016 (using only 2014--2017): coefficient
+        $-0.9313$, firm-clustered SE $0.5348$, $p=0.0817$.
+\end{itemize}
+\yourtext{Interpret these as suggestive at 10\% but not significant at
+  5\%, with only four pre-policy years. They support further scrutiny,
+  not a definitive rejection of the paper's policy mechanism.}
+
+\subsection*{Ideal empirical strategy}
+\yourtext{Describe how you would ideally answer the same question with
+  more credible variation. What policy-specific pre-2018 exposure metric
+  would you collect, and which firm-level product and transaction data
+  would be needed? What would the treated/comparison units be? Why
+  should their untreated trends be similar? Which event-study or
+  falsification tests would you conduct? A hypothetical IV is not
+  automatically valid: explain relevance and exclusion if you propose one.}
+
+% Optional short final paragraph, if you have space within 5--7 pages.
+\yourtext{Optional 2--3-sentence conclusion: summarize what replicated
+  and which causal uncertainty remains. Remove this prompt if omitted.}
+
+% Show the paper in the reference list until you add your own prose citations.
+\nocite{zhou2026}
+\bibliographystyle{apalike}
+\bibliography{references}
+
+% Before submitting: remove every \yourtext command, insert group members,
+% add a prose citation \cite{zhou2026}, verify 5--7 pages, verify that all
+% tables and figures fit, and follow OLAT's exact filename instructions.
+\end{document}
