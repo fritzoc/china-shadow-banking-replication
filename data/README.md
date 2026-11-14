@@ -1,9 +1,13 @@
-# Local source data (not tracked in Git)
+# Research datasets — private repository
 
-Place **`Analysis_Data.dta`** in this directory after extracting the authors' `Replicationpackage.rar` archive.
+This private repository currently tracks the following Stata datasets:
 
-`Replicationpackage/Analysis_Data/Analysis_Data.dta` → `data/Analysis_Data.dta`
+- `Analysis_Data.dta` — the authors' prepared analysis file.
+- `rebuilt_Analysis_Data.dta` — reconstructed using `src/rebuild_from_raw.py`.
+- `raw/*.dta` — all 19 raw extraction files supplied in the authors' replication archive.
 
 Source: https://data.mendeley.com/datasets/ycx44tkfh3/1
 
-**Do not upload** `.dta` files to GitHub. Underlying data contain CSMAR/Wind-derived variables; verify redistribution permissions separately. The `.gitignore` excludes datasets and archives.
+**Permissions:** Check the applicable license and any underlying third-party CSMAR/Wind data rights. A private GitHub repository is not a substitute for redistribution permission. Do not make this repository public while it contains these datasets, and remember that deleting files in a later commit does not remove them from Git history.
+
+The repo's `.gitignore` excludes newly added `.dta` files by default, but **already tracked** `.dta` files remain in Git history and future commits. No data files need to be uploaded again to reproduce the analysis.
