@@ -5,7 +5,7 @@
 % create a substantially original report in your own words.
 % Authors' findings, our numerical replication and our extension are distinguished.
 
-\usepackage[margin=2.20cm,top=2.00cm,bottom=2.05cm]{geometry}
+\usepackage[margin=2.20cm,top=1.95cm,bottom=1.95cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -24,9 +24,9 @@
 \usepackage[backend=biber,style=authoryear,sorting=nyt,maxbibnames=4]{biblatex}
 \addbibresource{references.bib}
 \usepackage{setspace}
-\setstretch{1.05}
+\setstretch{1.03}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.41em}
+\setlength{\parskip}{0.30em}
 \setlist{topsep=2pt,itemsep=0pt,leftmargin=*}
 \hypersetup{colorlinks=true,urlcolor=blue!60!black,citecolor=blue!60!black,linkcolor=blue!60!black}
 \pagestyle{fancy}
@@ -85,7 +85,7 @@ where $\mu_i$ and $\lambda_t$ denote firm and year effects. The eight controls a
 Because the outcome is logged, $\beta$ is a semi-elasticity with respect to a one-unit difference in $\PreFin$. With $\widehat\beta=-1.076$, a \emph{ten-percentage-point} greater pre-reform exposure ($\Delta\PreFin=0.10$) corresponds to $-0.1076$ log points, or approximately $100[\exp(-0.1076)-1]=-10.2\%$ in relative shadow-banking activity, \emph{conditional on the design's causal assumptions}. It would be incorrect to describe $-1.076$ directly as a 107.6\% reduction.
 
 \section{Replication of Main Results}
-Table~\ref{tab:baseline} reproduces the authors' four baseline specifications, adding groups of controls cumulatively. The coefficients, sample sizes and reported conventional standard errors match Table~3 of \cite{zhou2026} to rounding accuracy. The fully controlled point estimate is $-1.0760$. The original style standard error is $0.2490$; a firm-clustered alternative gives $0.4159$, illustrating the importance of allowing disturbances to be correlated over time within each company. With clustering, the coefficient remains statistically different from zero at conventional levels ($p=0.0097$), although inference is less precise.
+Table~\ref{tab:baseline} reproduces the authors' four baseline specifications. The coefficients, sample sizes and conventional standard errors match Table~3 of \cite{zhou2026} to rounding accuracy. The fully controlled estimate is $-1.0760$ (conventional SE $0.2490$). Firm clustering increases its standard error to $0.4159$ ($p=0.0097$), indicating that conventional inference is more precise than inference allowing within-firm error dependence.
 
 \begin{table}[htbp]
 \centering\footnotesize
@@ -127,6 +127,9 @@ Observations & 28,665 & 27,694 & 27,572 & 27,570 \\
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
+
+\noindent\textbf{Comparison across baseline specifications.}
+The main coefficient becomes less negative when firm age and leverage are added: $-1.367$ in column (1) versus $-1.052$ in column (2), an attenuation of about 23\% in absolute magnitude. The number of usable observations also falls from 28,665 to 27,694. Adding profitability and turnover measures in (3) changes the estimate very little ($-1.045$), while the remaining controls in (4) give $-1.076$. The coefficient remains significant at the 1\% level in every column under the conventional standard errors reported in this table. Among controls, leverage is positively associated with the outcome and asset turnover negatively associated with it, both at the 1\% level where included. ROA is significant in (3) but not (4); ROE remains positive, although its significance weakens in (4). Because the columns change both the included controls \emph{and} the usable sample, coefficient differences cannot be ascribed solely to individual control variables or interpreted causally.
 
 \begin{figure}[htbp]
 \centering
@@ -170,7 +173,7 @@ Our principal extension relaxes the maintained assumption that firms differing i
  +\boldsymbol X_{it}'\boldsymbol\gamma+\mu_i+\lambda_t+\varepsilon_{it}.
  \label{eq:extended}
 \end{equation}
-The sample and eight controls are held constant; both models use firm-clustered standard errors. Table~\ref{tab:extensions} shows that adding the trend changes the policy interaction estimate from $-1.0760$ (SE $0.4159$, $p=0.0097$) to $-0.2110$ (SE $0.5502$, $p=0.7014$), an attenuation of roughly 80\% in absolute magnitude. The fitted exposure-trend coefficient is $-0.1523$ (SE $0.0965$). Under this specification the incremental post-2018 interaction is too imprecisely estimated to reject zero.
+The extension holds the sample and eight controls constant and reports firm-clustered standard errors. Table~\ref{tab:extensions} compares that specification with the baseline and two changes to the observation window.
 
 \begin{table}[htbp]
 \centering\small
@@ -201,7 +204,10 @@ Firms & 3,008 & 3,008 & 3,008 & 3,008 \\
 \end{threeparttable}
 \end{table}
 
-The trend-adjusted estimate must not be declared the ``true'' policy effect. Its linear trend is fitted across \emph{2014--2023}, including post-policy outcomes; if NRAM itself created a gradual decline, the added trend can absorb part of the genuine response. To probe differential dynamics without post-reform data, we fitted a pre-policy-only exposure trend for 2014--2017. The coefficient is $-0.4290$ (clustered SE $0.2300$, $p=0.0622$). A placebo that assigns 2016 as a fictitious break within those same four years gives $-0.9313$ (SE $0.5348$, $p=0.0817$), using 9,273 observations from 2,579 firms. Both are suggestive at 10\% but not 5\%, and four years are too short for a decisive assessment of trend form. Shortening the full sample to 2014--2019 also weakens the estimated effect ($-0.6533$, SE $0.4268$); dropping 2018 instead gives $-1.1685$ (SE $0.4550$). Taken together, these tests show sensitivity to the assumed counterfactual path and observation window, but cannot disentangle omitted trends from gradual treatment effects.
+\noindent\textbf{Reading the extension table.}
+In columns (1)--(2), adding the exposure-specific trend changes the treatment-interaction estimate from $-1.076^{***}$ (SE $0.416$; $p=0.0097$) to $-0.211$ (SE $0.550$; $p=0.7014$): the absolute magnitude falls by roughly 80\%, even though both models use the same 27,570 observations. The trend coefficient itself is $-0.152$ (SE $0.096$) and has no significance star. Restricting the sample to 2014--2019, column (3), reduces the usable sample to 15,687 and gives a smaller, statistically insignificant interaction coefficient ($-0.653$, SE $0.427$). Excluding the policy year 2018 instead, column (4), gives $-1.169^{**}$ (SE $0.455$) on 24,573 observations. Thus the estimated relationship remains negative across columns, but its magnitude and statistical precision depend on the trend specification and sample window. The stars test each coefficient against zero, \emph{not} whether the estimates differ significantly from each other.
+
+The trend-adjusted estimate must not be declared the ``true'' policy effect. Its linear trend is fitted across \emph{2014--2023}, including post-policy outcomes; if NRAM itself created a gradual decline, the added trend can absorb part of the genuine response. To probe differential dynamics without post-reform data, we fitted a pre-policy-only exposure trend for 2014--2017. The coefficient is $-0.4290$ (clustered SE $0.2300$, $p=0.0622$). A placebo that assigns 2016 as a fictitious break within those same four years gives $-0.9313$ (SE $0.5348$, $p=0.0817$), using 9,273 observations from 2,579 firms. Both are suggestive at 10\% but not 5\%, and four years are too short for a decisive assessment of trend form. These diagnostics and the table jointly show sensitivity to the assumed counterfactual path and observation window, but they cannot disentangle omitted trends from gradual treatment effects.
 
 \subsection*{An ideal empirical strategy and its limitations}
 A more persuasive design would measure \emph{policy-specific exposure before enactment}: for example, the pre-2018 value or share of asset-management products held or distributed through structures directly restricted by NRAM, rather than overall financial assets. Firm-level product positions, contract maturities, links to asset managers, issuance dates and redemption dates would be required, alongside accounting outcomes over a longer pre-policy window. One could compare firms with initially high and low exposure to specifically targeted products, incorporate industry-by-year and region-by-year shocks, and inspect an exposure-interacted event study well before 2018. Further falsification exercises could use outcomes unlikely to respond directly to asset-management regulation and alternative, economically justified timing assumptions.
