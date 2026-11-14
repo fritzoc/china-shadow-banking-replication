@@ -23,7 +23,7 @@ Source: [authors' Mendeley Data replication package](https://data.mendeley.com/d
 2. Copy `Replicationpackage/Analysis_Data/Analysis_Data.dta` to **`data/Analysis_Data.dta`** in this project.
 3. Keep source datasets local. **Never commit datasets, archives or the publisher PDF.** The upstream data involve CSMAR/Wind and redistribution permissions should be checked.
 
-The Python script uses the authors' **prepared** Stata dataset. It is not a complete reconstruction from the source data.
+The baseline script uses the authors' **prepared** Stata dataset. We also independently **reconstructed the prepared dataset from the 19 files supplied in the authors' Raw_Data folder** using `src/rebuild_from_raw.py`; all 25 published output variables matched to within 0.000002. The starting `rawdata.dta` is already sample-selected, so this does not recreate extraction from the original CSMAR/Wind database exports.
 
 ## Setup and run
 
@@ -54,8 +54,29 @@ Expected baseline Table 3 coefficients:
 
 The script also reports firm-clustered inference, alternative sample windows, and an independently specified event study referenced to 2017. The event study is **not** the same normalization as the authors' Figure 1. Compare methods carefully before interpreting any differences.
 
+## Windows / Positron workflow
+
+With `data/Analysis_Data.dta` and the extracted 19 `data/raw/*.dta` files present locally:
+
+```powershell
+.\.venv\Scripts\python.exe src\explore_data.py
+.\.venv\Scripts\python.exe src\rebuild_from_raw.py
+.\.venv\Scripts\python.exe src\replicate.py
+.\.venv\Scripts\python.exe src\replicate_figure1.py
+.\.venv\Scripts\python.exe src\replicate_figure2.py
+.\.venv\Scripts\python.exe src\check_exposure_trend.py
+.\.venv\Scripts\python.exe src\check_preperiod_only.py
+```
+
+Generated `results/*.csv` and `results/*.png` are safe to version-control after checking they contain **aggregate outputs only**. See [the Windows GitHub upload guide](UPLOAD_GUIDE_WINDOWS.md) to push generated plots from Positron. Existing `.svg` files provide version-controlled plot previews.
+
 ## Contents
-- `src/replicate.py` — two-way fixed effects replication, clustered SEs, sample-window robustness and event study
+- `src/rebuild_from_raw.py` — reconstruct prepared data from the authors' supplied raw extracts and audit every variable
+- `src/explore_data.py` — missing values and descriptive statistics
+- `src/replicate.py` — two-way fixed effects Table 3, clustered SEs, sample-window robustness and event study
+- `src/replicate_figure1.py` — authors' Figure 1 and a clustered inference comparison
+- `src/replicate_figure2.py` — authors' pooled permutation-placebo procedure (1,000 iterations)
+- `src/check_exposure_trend.py` and `src/check_preperiod_only.py` — the critical evaluation extensions
 - `data/README.md` — local-data setup
 - `results/` — derived coefficient tables (safe to share as aggregate results)
 - `report/outline.md` — report-writing checklist; write the report in your own words
