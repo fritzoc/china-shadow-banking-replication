@@ -1,0 +1,27 @@
+# Source data and licensed archives must stay local
+*.dta
+*.rar
+*.7z
+*.zip
+*.xlsx
+*.xls
+/data/raw/
+/data/source/
+/paper/*.pdf
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Tokens, secrets, and local editor configuration
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
