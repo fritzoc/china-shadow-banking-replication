@@ -69,7 +69,7 @@ The dependent variable is
  \Shadowbank_{it}=\log\!\bigl(\mathrm{AssetAmount}_{it}+\mathrm{EntrustedLoan}_{it}+\mathrm{Privatelending}_{it}\bigr),
  \label{eq:outcome}
 \end{equation}
-where the three components represent entrusted wealth-management products, entrusted loans and private lending (proxied partly through other accounts receivable). The authors' data-management code replaces missing components with zero before adding them. We find 11 firm-years for which the sum is zero, producing undefined log outcomes. The average reported log shadow-banking level in Table~2 is 17.761 (SD 1.788), which our descriptive statistics reproduce.
+where the three components represent entrusted wealth-management products, entrusted loans and private lending (proxied partly through other accounts receivable). The authors' data-management code replaces missing components with zero before adding them. We find 11 firm-years for which the sum is zero, producing undefined log outcomes. The average reported log shadow-banking level in the authors' Table~2 is 17.761 (SD 1.788), which we reproduce in Table~\ref{tab:descriptives}.
 
 The key exposure variable $\PreFin_i$ is the average ratio of financial assets to total assets over \textbf{2014--2017}, calculated from the available pre-policy years. Financial assets cover trading and other designated financial investments, relevant debt holdings, and investment property. $\Post_t=1$ for 2018--2023, and zero beforehand. Importantly, $\PreFin_i$ is \emph{continuous}, not a binary treated-group assignment. The authors' equation narrative at one point mentions three pre-policy years, whereas their Table~1 and supplied cleaning code operationalize four (2014--2017). The latter is used here.
 
@@ -85,6 +85,38 @@ where $\mu_i$ and $\lambda_t$ denote firm and year effects. The eight controls a
 Because the outcome is logged, $\beta$ is a semi-elasticity with respect to a one-unit difference in $\PreFin$. With $\widehat\beta=-1.076$, a \emph{ten-percentage-point} greater pre-reform exposure ($\Delta\PreFin=0.10$) corresponds to $-0.1076$ log points, or approximately $100[\exp(-0.1076)-1]=-10.2\%$ in relative shadow-banking activity, \emph{conditional on the design's causal assumptions}. It would be incorrect to describe $-1.076$ directly as a 107.6\% reduction.
 
 \section{Replication of Main Results}
+The descriptive statistics in Table~\ref{tab:descriptives} reproduce the authors' Table~2 using the prepared panel and the same 1st/99th-percentile winsorization. The mean of logged shadow-banking activity is 17.761 (SD 1.788), with a 10th--90th percentile range of 15.438--19.991. The interaction $\PreFin\times\Post$ has a median of approximately zero (0.000 to three decimals), reflecting the zero values before the 2018 reform; this statistic alone cannot establish treatment-control comparability.
+
+\begin{table}[!htbp]
+\centering
+\begin{threeparttable}
+\caption{Summary statistics: replication of the authors' Table 2}
+\label{tab:descriptives}
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{0.92}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Variable & Mean & SD & p10 & p25 & p50 & p75 & p90 \\
+\midrule
+Shadowbank & 17.761 & 1.788 & 15.438 & 16.619 & 17.808 & 18.906 & 19.991 \\
+PreFin\_Post & 0.019 & 0.044 & 0.000 & 0.000 & 0.000 & 0.016 & 0.054 \\
+FirmAge & 3.004 & 0.291 & 2.639 & 2.833 & 3.045 & 3.219 & 3.367 \\
+Lev & 0.430 & 0.201 & 0.167 & 0.272 & 0.420 & 0.572 & 0.697 \\
+ROA & 0.033 & 0.073 & -0.036 & 0.011 & 0.035 & 0.069 & 0.108 \\
+ROE & 0.046 & 0.161 & -0.072 & 0.022 & 0.066 & 0.117 & 0.174 \\
+ATO & 0.635 & 0.416 & 0.233 & 0.368 & 0.546 & 0.781 & 1.107 \\
+Cashflow & 0.049 & 0.066 & -0.028 & 0.011 & 0.047 & 0.087 & 0.129 \\
+Growth & 0.136 & 0.366 & -0.196 & -0.043 & 0.085 & 0.235 & 0.462 \\
+Top1 & 0.324 & 0.144 & 0.151 & 0.213 & 0.301 & 0.419 & 0.532 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\scriptsize
+\item \textit{Notes:} Own Python replication of Zhou et al. (2026), Table~2. Statistics are calculated separately for each variable after winsorizing at the 1st and 99th percentiles; values are rounded to three decimal places. No significance stars are applicable to descriptive statistics. The complete-case estimation sample for the fully controlled regression is smaller.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
 Table~\ref{tab:baseline} reproduces the authors' four baseline specifications. The coefficients, sample sizes and conventional standard errors match Table~3 of \cite{zhou2026} to rounding accuracy. The fully controlled estimate is $-1.0760$ (conventional SE $0.2490$). Firm clustering increases its standard error to $0.4159$ ($p=0.0097$), indicating that conventional inference is more precise than inference allowing within-firm error dependence.
 
 \begin{table}[htbp]
