@@ -24,36 +24,28 @@ def continuous(out):
     assert set(es.year) == set(range(2014, 2024)) - {2017}
     slope = float(pre.coefficient)
     years = np.arange(2014, 2024)
-    # 2017 is the omitted reference, not an estimated coefficient.
     es = pd.concat([es, pd.DataFrame({'year': [2017], 'beta': [0.]})],
                    ignore_index=True).sort_values('year')
-    trend = slope * (years - 2017)
-    es['pretrend_benchmark'] = trend
+    es['pretrend_benchmark'] = slope * (years - 2017)
+    es['baseline_counterfactual'] = np.where(years >= 2017, 0., np.nan)
     es.to_csv(out / 'secular_trend_plot_data.csv', index=False)
-    fig, ax = plt.subplots(figsize=(9, 5.2))
-    ax.axvspan(2017.5, 2023.3, color='0.95', zorder=0)
-    ax.axhline(0, color='0.5', lw=1, ls=':')
-    ax.axvline(2017.5, color='0.5', lw=1, ls='--')
-    ax.plot(years, trend, '--', color='#ad5a28', lw=2,
-            label='Pre-2018 trend, extrapolated')
-    est = es[es.year != 2017]
-    ax.plot(es.year, es.beta, color='#20557c', lw=1.5, zorder=3)
-    ax.errorbar(est.year, est.beta, yerr=1.96 * est.clustered_se,
-                fmt='o', color='#20557c', capsize=3, lw=1.3,
-                label='Event-study estimate (95% CI)', zorder=4)
-    ax.scatter([2017], [0], facecolors='white', edgecolors='#20557c',
-               s=42, zorder=5, label='2017 reference (normalized)')
-    ax.text(2017.65, 2.55, 'NRAM: 2018', fontsize=10, color='0.35')
-    ax.set(xlim=(2013.7, 2023.3), ylim=(-3.1, 3.1), xticks=years,
-           xlabel='Year', ylabel='Exposure × year coefficient (2017 = 0)',
-           title='Exposure-related secular trends in corporate shadow banking')
-    ax.legend(loc='lower left', frameon=False, fontsize=9)
+    fig, ax = plt.subplots(figsize=(9.2, 4.8))
+    ax.axvline(2018, color='0.65', lw=1, zorder=0)
+    ax.plot(es.year, es.beta, color='#20557c', lw=2.5, label='Observed trend (estimated)')
+    ax.plot(es.year, es.baseline_counterfactual, color='0.38', ls='--', lw=2,
+            label='Baseline counterfactual')
+    ax.plot(es.year, es.pretrend_benchmark, color='#ad5a28', ls='--', lw=2,
+            label='Secular-trend counterfactual')
+    ax.text(2018.10, 1.62, '2018 reform', fontsize=10, color='0.35', va='top')
+    ax.set(xlim=(2013.8, 2023.2), ylim=(-2.85, 1.85), xticks=years,
+           xlabel='Year', ylabel='Exposure-related change (2017 = 0)',
+           title='Observed trend and alternative counterfactuals')
+    ax.legend(loc='lower left', frameon=False, fontsize=10)
     ax.spines[['top', 'right']].set_visible(False)
-    ax.grid(axis='y', alpha=.16)
-    fig.text(.12, .015, 'Dashed line: pre-policy-only slope = %.3f (firm-clustered SE %.3f).\n'
-             'Intervals cover the event-study coefficients only; the extrapolation is not a causal forecast.'
-             % (slope, pre.firm_clustered_se), fontsize=8, color='0.35')
-    fig.tight_layout(rect=(0, .075, 1, 1))
+    ax.grid(axis='y', alpha=.15)
+    fig.text(.12, .02, 'Annual estimates; 2017 is the reference year. Dashed trend uses 2014–2017 only.\n'
+             'Counterfactuals are assumptions; confidence intervals omitted for clarity.', fontsize=8.5, color='0.35')
+    fig.tight_layout(rect=(0, .10, 1, 1))
     for ext in ('png', 'svg', 'pdf'):
         fig.savefig(out / f'figure3_secular_trend.{ext}', dpi=300)
     plt.close(fig)
