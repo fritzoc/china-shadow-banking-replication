@@ -1,3 +1,0 @@
-specification,PreFin_Post_coefficient,firm_clustered_se,p_value_cluster_t,observations,firms,exposure_trend_coefficient,exposure_trend_clustered_se
-Baseline,-1.0760232906589984,0.4159338874201271,0.009727935879989071,27570,3008,,
-Add exposure × linear time trend,-0.21098741658963396,0.5501662617364168,0.7013779931155656,27570,3008,-0.15228542510036858,0.09645940316821909
