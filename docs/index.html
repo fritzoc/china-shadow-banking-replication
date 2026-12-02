@@ -75,50 +75,89 @@ h1{font-size:clamp(40px,5.2vw,68px);line-height:1.04;max-width:830px;margin:20px
 .verdict-next{border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
 @media(max-width:760px){.finding-metrics{grid-template-columns:1fr;margin-top:16px}.finding-heading,.finding-foot{padding:20px}.limits-list>div{grid-template-columns:1fr;gap:8px;padding:14px 0}.limits-list dd{padding-left:25px}.verdict{padding:20px}.verdict-grid{grid-template-columns:1fr;gap:15px}.verdict-grid>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:15px}}
 
+
+/* A restrained, student research-project layout. */
+:root{--max:1050px;--bg:#faf9f6;--crimson:#872d40}
+.top{border-top-width:3px}
+.brand .mark{font:600 13px/1 var(--sans);width:34px;height:34px;background:#872d40;letter-spacing:.04em}
+.brand{font-size:14px;letter-spacing:0}
+nav .links{gap:15px}nav .links a{font-weight:500}
+.hero{padding:47px 0 34px}
+.hero-grid{gap:40px;grid-template-columns:minmax(0,1.9fr) minmax(220px,1fr)}
+h1{font-size:clamp(36px,4.8vw,61px);line-height:1.1;letter-spacing:-.028em}
+h1 span{color:inherit}
+.lead{font-size:17px;line-height:1.72;max-width:690px}
+.eyebrow{letter-spacing:.09em;font-size:11px}
+.hero-note{padding-left:19px;border-left:1px solid #bda0a6}
+.hero-note h2{font-size:24px}
+.hero-cta{background:transparent;color:var(--crimson);padding:0;border-radius:0;text-decoration:underline;text-underline-offset:5px;margin:0 0 19px}
+.hero-cta:hover{background:transparent;color:#602332}
+.section{margin-bottom:46px}.section>.eyebrow{padding-top:15px}
+h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em}
+.card{border-radius:3px}
+.finding-metrics{margin-top:22px;margin-bottom:45px}
+.finding-heading h2{font-size:clamp(26px,3vw,34px)}
+.finding-foot{background:#f2f5f0}
+.summary{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.summary aside{border-left:2px solid var(--teal)}
+.project-work{margin:22px 0 20px;border-left:2px solid #b8b2aa;padding:2px 0 2px 17px}
+.project-work h3{font-size:16px;margin-bottom:7px}
+.project-work p{font-size:14px;line-height:1.7;max-width:830px;color:#46515a;margin:0 0 7px}
+.project-work p:last-child{margin-bottom:0}
+.replication-detail{border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:14px;color:#46515a}
+.replication-detail summary{font-weight:650;cursor:pointer;color:var(--teal)}
+.replication-detail p{margin:10px 0 0;max-width:850px}
+.verdict{border-top-width:2px}
+.verdict h3{font-size:clamp(24px,3vw,34px)}
+.exam-question{border-left:2px solid #bda0a6}
+.exam-question h3{font-size:24px}
+@media(max-width:760px){.hero-grid,.summary{grid-template-columns:1fr;gap:22px}.hero{padding:32px 0 26px}.section{margin-bottom:32px}.finding-metrics{margin-top:15px;margin-bottom:32px}.hero-note{padding-left:15px}.lead{font-size:16px}nav .links{gap:12px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="wrap" aria-label="Main navigation">
-<a class="brand" href="#main"><span class="mark" aria-hidden="true">E</span><span>EMPIRICAL METHODS<small>University of Zurich · Research case</small></span></a>
+<a class="brand" href="#main"><span class="mark" aria-hidden="true">EM</span><span>Empirical Methods<small>University of Zurich · Autumn 2026</small></span></a>
 <div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#visualization">Explore</a><a href="#conclusion">Conclusion</a><a href="#questions">Practice</a><a href="#sources">Sources</a></div>
 </nav></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">Empirical economics · Research case 01</div>
-<h1>Did China's shadow banking reform <span>actually work?</span></h1>
-<p class="lead">China tightened its asset management rules in 2018. A published study finds a decline in corporate shadow banking. Our replication asks whether the decline can really be attributed to the reform.</p>
-<a class="hero-cta" href="#visualization">Explore the evidence <span aria-hidden="true">→</span></a>
+<div><div class="eyebrow">A student replication project · PS3 &amp; PS4</div>
+<h1>Did China’s 2018 reform reduce <span>corporate shadow banking?</span></h1>
+<p class="lead">In our Empirical Methods course, we replicated a recent paper by Zhou et al. (2026) on China’s asset management reform. We were able to reproduce its main regression results in Python. What interested us next was how much of the estimated effect survives when we allow firms to follow different trends.</p>
+<a class="hero-cta" href="#visualization">See our results <span aria-hidden="true">↓</span></a>
 <div class="meta"><span>University of Zurich</span><span>Empirical Methods · HS 2026</span><span>Replication &amp; extension</span></div></div>
-<aside class="hero-note"><div class="eyebrow">The identification problem</div><h2>What would have happened without the reform?</h2><p>When every firm faces a national policy, the challenge is to separate its effect from trends that would have occurred anyway.</p><a href="#study">Understand the research design →</a></aside>
+<aside class="hero-note"><div class="eyebrow">Our question</div><h2>What if the decline had already started?</h2><p>Since the reform applied nationwide, there is no straightforward untreated group. We therefore look at whether the differences between more and less exposed firms can plausibly be attributed to the policy.</p><a href="#study">How the comparison works →</a></aside>
 </div></section>
 <section class="wrap metrics finding-metrics" aria-labelledby="finding-title">
-<div class="finding-heading"><div class="eyebrow">The central finding</div><h2 id="finding-title">Same data. Different conclusions.</h2><p>Imagine two firms with pre-reform financial asset shares of 15% and 5%. How much more did shadow banking change in the higher-exposure firm after the reform?</p></div>
+<div class="finding-heading"><div class="eyebrow">The central finding</div><h2 id="finding-title">What changes when we add a time trend?</h2><p>Imagine two firms with pre-reform financial asset shares of 15% and 5%. How much more did shadow banking change in the higher-exposure firm after the reform?</p></div>
 <article class="card"><div class="label">Original model</div><div class="metric amber">−10.2%</div><p class="small">Estimated relative change associated with the reform. Approximate 95% interval: −17.2% to −2.6%.</p></article>
 <article class="card"><div class="label">Our trend-adjusted model</div><div class="metric teal">−2.1%</div><p class="small">Estimated relative change after accounting for differential trends. Approximate 95% interval: −12.1% to +9.1%.</p></article>
 <article class="card"><div class="label">Smaller estimated coefficient</div><div class="metric">80.4%</div><p class="small">Reduction in the magnitude of the policy coefficient, not in actual shadow banking activity.</p></article>
-<div class="finding-foot"><p><strong>Why it matters:</strong> With the additional trend, the estimate is much smaller and the interval includes zero. The data no longer clearly distinguish a reduction from no differential effect in that model.</p><p class="finding-source">Illustrative 10-percentage-point exposure gap; both models use the same 27,570 observations. Percentage contrasts and approximate confidence intervals are calculated from PS3 Table 3 using firm-clustered standard errors. <a href="#visualization">Explore other exposure gaps.</a></p></div>
+<div class="finding-foot"><p>The estimate becomes much smaller once we account for differential trends. More importantly, the confidence interval now includes zero. We can no longer reject a zero policy coefficient at the 5% level in this specification.</p><p class="finding-source">Illustrative 10-percentage-point exposure gap; both models use the same 27,570 observations. Percentage contrasts and approximate confidence intervals are calculated from PS3 Table 3 using firm-clustered standard errors. <a href="#visualization">Explore other exposure gaps.</a></p></div>
 </section>
 <section class="wrap section" id="overview">
 <div class="eyebrow">01 / Research question</div>
-<h2>What happens when financial regulation tightens?</h2>
+<h2>The paper and its research question</h2>
 <div class="summary">
-<article class="card"><h3>The paper, in plain language</h3>
+<article class="card"><h3>What is corporate shadow banking?</h3>
 <p>Shadow banking refers to credit and financial activities outside traditional bank lending. Non-financial companies may participate by investing in financial products or providing loans.</p>
 <p>In 2018, China's New Regulations on Asset Management sought to reduce risks associated with these activities. Zhou et al. (2026) ask whether the reform reduced corporate shadow banking. Because the reform was nationwide, they compare companies with higher and lower shares of financial assets before the reform.</p>
-<p>Our replication reproduces the original negative estimate. Our extension asks whether companies with different initial exposure were already following different trends.</p>
+<p>We reproduced the baseline regressions and examined the original replication code, including the parallel-trends and placebo checks. Our extension adds a time trend that varies with firms’ initial financial exposure.</p>
 </article>
-<aside class="card takeaway"><h3 class="teal">The main takeaway</h3><p>Adding an exposure-specific time trend makes the estimated coefficient much smaller and statistically uncertain. The evidence for a causal policy effect is therefore sensitive to the model specification. This does not establish that the policy had no effect.</p></aside>
+<aside class="card takeaway"><h3 class="teal">What we found</h3><p>We obtain almost the same baseline estimates as the authors. However, our additional trend specification produces a much smaller and statistically insignificant coefficient. We are therefore more cautious about interpreting the original result as causal.</p></aside>
 </div></section>
 <section class="wrap section" id="study">
-<div class="eyebrow">02 / Data &amp; approach</div><h2>Comparing firms before and after 2018</h2>
+<div class="eyebrow">02 / Data &amp; approach</div><h2>Data and identification strategy</h2>
 <div class="facts"><article class="card"><div class="fact-number">3,008</div><div class="label">Firms</div><p class="small">Listed Chinese non-financial firms in the main regression.</p></article><article class="card"><div class="fact-number">27,570</div><div class="label">Firm-year observations</div><p class="small">Common sample for the baseline and trend-adjusted models.</p></article><article class="card"><div class="fact-number">2014–2023</div><div class="label">Study period</div><p class="small">Pre-reform exposure is measured from 2014 through 2017.</p></article></div>
 <p class="small" style="margin-top:18px">The approach compares changes in firms' shadow banking activity according to their pre-reform financial asset share. It accounts for persistent differences between firms and common changes across years. Its causal interpretation depends on comparable trends in the absence of the policy.</p>
+<div class="project-work"><h3>What we did in the replication</h3><p>We started from the authors’ Stata replication package, reconstructed the analysis dataset from the raw files in Python, and compared our results with the published baseline regressions. We then reproduced the event-study and placebo checks and estimated an alternative model with an exposure-specific time trend.</p><p class="small">Our original analysis scripts are available in the <a href="https://github.com/fritzoc/china-shadow-banking-replication/tree/main/src">GitHub repository</a>. See our PS3 report, Appendix A, for the data construction and estimation code.</p></div>
 <div class="timeline"><h3>The policy in time</h3><div class="time-grid" role="group" aria-label="Study timeline from 2014 through 2023"><div class="time-segment"><b>2014–2017</b><span>Pre-reform exposure measured</span></div><div class="time-segment reform"><b>2018</b><span>New asset management rules</span></div><div class="time-segment post"><b>2019–2023</b><span>Remaining post-reform years</span></div></div><p class="time-note">The post-reform indicator includes 2018. The 2014–2019 robustness model ends before COVID-19. Timeline is schematic.</p></div>
-<div class="method-note"><article class="card"><h3>What must be true for a causal interpretation?</h3><p>Without the policy, firms with higher and lower pre-reform financial exposure should have followed comparable conditional trends in shadow banking. Firm fixed effects account for persistent differences; year fixed effects absorb common shocks, but neither automatically removes exposure-specific trends.</p></article><article class="card"><div class="eyebrow">A warning from the data</div><div class="test-number">p = 0.031</div><p>Our non-demeaned joint test rejects the pre-reform coefficient restrictions at the 5% level. This raises concern about parallel trends, without directly establishing the unobserved post-reform counterfactual. Source: PS3, pp. 5–6.</p></article></div>
+<div class="method-note"><article class="card"><h3>What must be true for a causal interpretation?</h3><p>Without the policy, firms with higher and lower pre-reform financial exposure should have followed comparable conditional trends in shadow banking. Firm fixed effects account for persistent differences; year fixed effects absorb common shocks, but neither automatically removes exposure-specific trends.</p></article><article class="card"><div class="eyebrow">Checking the pre-reform trends</div><div class="test-number">p = 0.031</div><p>Our non-demeaned joint test rejects the pre-reform coefficient restrictions at the 5% level. This raises concern about parallel trends, without directly establishing the unobserved post-reform counterfactual. Source: PS3, pp. 5–6.</p></article></div>
 </section>
 <section class="wrap section" id="results">
-<div class="eyebrow">03 / Regression results</div><h2>Does the conclusion survive a different model?</h2>
+<div class="eyebrow">03 / Regression results</div><h2>Replication results and robustness checks</h2>
 <p class="small" style="margin-bottom:18px">Explore how the estimated relationship changes as we add firm characteristics, adjust for different trends, or change the years included in the analysis. The highlighted row measures the estimated change associated with higher pre-reform exposure.</p>
 <div class="card results-card" id="results-card">
 <div class="results-controls" id="results-controls" hidden>
@@ -184,7 +223,7 @@ document.getElementById('results-controls').hidden=false;
 })();
 </script>
 <section class="wrap section" id="visualization">
-<div class="eyebrow">04 / Explore the evidence</div><h2>How much did shadow banking change?</h2>
+<div class="eyebrow">04 / Explore the evidence</div><h2>Explore the estimated effect</h2>
 <p class="small" style="margin-bottom:18px">Imagine two otherwise comparable firms with different financial asset shares before the reform. Move the slider to see how each model translates that difference into an estimated relative change in shadow banking after 2018.</p>
 <div class="card viz-card" id="viz-card">
 <div class="viz-controls" id="viz-controls" hidden><div>
@@ -258,8 +297,8 @@ document.getElementById('viz-controls').hidden=false;
 </script>
 <section class="wrap section" id="conclusion">
 <div class="eyebrow">05 / Assess the evidence</div>
-<h2>What can we really conclude?</h2>
-<p class="small conclusion-intro">Matching a published regression is an important first step. Establishing that the reform caused the decline requires stronger assumptions. Here are five reasons to interpret the evidence with care.</p>
+<h2>Limitations of the analysis</h2>
+<p class="small conclusion-intro">Our main concern is whether the parallel trends assumption holds. We also found several issues in the replication code and research design that are worth considering before interpreting the estimates.</p>
 <div class="card limits-card">
 <dl class="limits-list">
 <div><dt><span class="limit-index" aria-hidden="true">01</span>Different trends before 2018</dt><dd>Firms with more financial assets may already have been reducing shadow banking faster. Our joint pre-trend test (p = 0.031) raises concerns about the baseline comparison.</dd></div>
@@ -268,21 +307,22 @@ document.getElementById('viz-controls').hidden=false;
 <div><dt><span class="limit-index" aria-hidden="true">04</span>Exposure is not randomly assigned</dt><dd>Firms choose their financial asset holdings. Differences in size, industry or ownership may generate different trends that firm fixed effects alone cannot eliminate.</dd></div>
 <div><dt><span class="limit-index" aria-hidden="true">05</span>Our extension also has limitations</dt><dd>The added linear trend is estimated over the full period. It could absorb gradual effects of the reform itself, and it may not capture nonlinear shocks. A smaller coefficient is not proof that the policy was ineffective.</dd></div>
 </dl>
+<details class="replication-detail"><summary>A detail from our replication: the placebo test</summary><p>The paper describes assigning fictitious reform dates to firms. In the supplied code, however, the treatment interaction is shuffled across firm-year observations. These are different exercises: the latter breaks the original panel structure of the treatment. None of the 1,000 shuffled estimates was as extreme as the actual estimate, but this does not resolve the concern about differential pre-trends. We discuss this discrepancy in PS3, pp. 5–6.</p></details>
 <p class="reg-note">Source: PS3 replication report, Sections 5–6, pp. 6–8.</p>
 </div>
 <article class="card verdict">
-<div class="eyebrow">Research verdict</div><h3>Replication successful. Causality uncertain.</h3>
+<div class="eyebrow">Our conclusion</div><h3>We reproduce the results, but remain cautious about causality.</h3>
 <div class="verdict-grid">
-<div><h4>What we replicated</h4><p>The negative association between pre-reform financial exposure and the post-reform change in corporate shadow banking.</p></div>
-<div><h4>What we challenged</h4><p>Whether that association can confidently be attributed to the regulation. Adding differential trends weakens the evidence for a causal effect.</p></div>
-<div><h4>What we learned</h4><p>Reproducing a statistically significant result is not the same as establishing a credible causal effect.</p></div>
+<div><h4>Replication</h4><p>Our Python estimates closely match the original coefficients and conventional standard errors. The main negative association is reproducible.</p></div>
+<div><h4>Extension</h4><p>Allowing for different trends changes the estimate considerably, even though we use the same sample and controls.</p></div>
+<div><h4>Interpretation</h4><p>We cannot conclude that the reform had no effect. Our results suggest that the original estimate is sensitive to the assumptions about trends.</p></div>
 </div>
-<p class="verdict-next"><strong>Where next?</strong> A stronger design would measure exposure to the specific asset classes targeted by the reform, rather than overall financial assets, and better account for anticipatory effects and overlapping policy changes.</p>
+<p class="verdict-next"><strong>If we had additional data,</strong> we would try to measure firms’ exposure to the specific asset classes affected by the regulation and distinguish its effects from the measures introduced in 2017.</p>
 </article>
 </section>
 <section class="wrap section" id="questions">
 <div class="eyebrow">06 / Test your understanding</div>
-<h2>Think like an empirical economist</h2>
+<h2>Practice questions</h2>
 <p class="small exam-intro">Three practice questions inspired by the HS 2026 Empirical Methods mock exam, progressing from coefficient interpretation to identification and omitted variable bias. Try answering before revealing the suggested solution. Use the regression table and chart above to check your reasoning afterwards. No calculator is necessary; approximations are sufficient.</p>
 <div class="exam-grid">
 <article class="card exam-question">
@@ -331,7 +371,7 @@ document.getElementById('viz-controls').hidden=false;
 </div>
 <p class="exam-footer">21 suggested practice points in total. Original questions and suggested solutions for this replication project, inspired by the course mock exam format; not official exam questions or an official marking scheme. The pre-trend test is from PS3, pp. 5–6; the model estimates are from PS3, Table 3, p. 8.</p>
 </section>
-<section class="wrap section" id="sources"><div class="eyebrow">Sources</div><h2>Research behind the case</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Tables 2 and 3 (pp. 4 and 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section>
-</main><footer><div class="wrap footer-inner"><span>University of Zurich · Empirical Methods · HS 2026</span><span>Independent student replication project</span></div></footer>
+<section class="wrap section" id="sources"><div class="eyebrow">Sources</div><h2>Paper, data and replication code</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Tables 2 and 3 (pp. 4 and 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section>
+</main><footer><div class="wrap footer-inner"><span>University of Zurich · Empirical Methods · HS 2026</span><span>Student group project · Problem Set 4</span></div></footer>
 </body>
 </html>
