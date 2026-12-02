@@ -11,13 +11,16 @@
 
 .results-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}.switcher{display:flex;flex-wrap:wrap;gap:5px;background:var(--bg);padding:5px;border:1px solid var(--line);border-radius:10px}.switcher button{font:inherit;font-size:14px;font-weight:650;color:var(--muted);background:transparent;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}.switcher button[aria-pressed="true"]{background:#183c40;color:var(--teal)}.table-options{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}.table-options label{display:flex;align-items:center;gap:7px;cursor:pointer}.table-options input{accent-color:var(--teal);width:16px;height:16px}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}.reg-table{border-collapse:collapse;width:100%;min-width:690px;font-size:14px;font-variant-numeric:tabular-nums}.reg-table caption{text-align:left;padding:14px 16px;color:var(--muted);font-size:13px}.reg-table th,.reg-table td{padding:12px 14px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.reg-table thead th{background:#152237;color:var(--ink);font-size:13px;white-space:nowrap}.reg-table th:first-child{text-align:left;min-width:175px}.reg-table tbody th{font-weight:550;color:var(--muted)}.reg-table .key-row th,.reg-table .key-row td{background:#162d35;color:var(--teal);font-weight:700}.reg-table .se{display:block;color:var(--muted);font-size:12px;font-weight:400}.reg-table .stars{font-size:11px;vertical-align:super;letter-spacing:1px}.reg-table .meta-row td{color:var(--muted)}.reg-note{color:var(--muted);font-size:13px;margin:14px 0 0}.reg-explain{margin:18px 0 0;padding:14px 16px;background:#102a30;border-left:3px solid var(--teal);border-radius:6px;color:var(--ink);font-size:14px}.results-card [hidden]{display:none!important}.results-card.hide-se .se{display:none}.results-card.hide-controls .control-row{display:none}.reg-panel+.reg-panel{margin-top:24px}.reg-panel h3{margin-bottom:12px}@media(max-width:760px){.results-controls{align-items:flex-start}.reg-table{min-width:650px}.results-card{padding:16px}.switcher button{padding:8px 10px}}
 
+
+.viz-card{padding:clamp(16px,3vw,28px)}.viz-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:20px}.range-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:650}.range-value{font-size:25px;font-weight:750;color:var(--teal);font-variant-numeric:tabular-nums}.viz-controls input[type=range]{width:100%;accent-color:var(--teal);margin:10px 0 0;cursor:pointer}.viz-controls input:focus-visible{outline:2px solid var(--teal);outline-offset:4px}.range-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.viz-options{display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--muted)}.viz-options label{display:flex;align-items:center;gap:7px;cursor:pointer}.viz-options input{accent-color:var(--teal);width:16px;height:16px}.viz-reset{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;font:inherit;padding:6px 10px;cursor:pointer}.viz-reset:hover{color:var(--ink);border-color:var(--teal)}.viz-plot{border-top:1px solid var(--line);padding-top:18px}.viz-row,.viz-axis-row{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,2.2fr) minmax(78px,.6fr);gap:18px;align-items:center}.viz-row{min-height:84px;border-bottom:1px solid var(--line);padding:10px 0}.viz-name{font-size:14px;font-weight:650}.viz-detail{font-size:12px;color:var(--muted);line-height:1.4}.viz-track{position:relative;height:46px;background:repeating-linear-gradient(to right,transparent 0,transparent calc(16.666666% - 1px),#29384c calc(16.666666% - 1px),#29384c 16.666666%);border-left:1px solid var(--line)}.viz-zero{position:absolute;left:66.666666%;height:100%;border-left:1px dashed #aab9cc;top:0}.viz-ci{position:absolute;top:50%;height:3px;transform:translateY(-50%);background:var(--model);border-radius:2px}.viz-ci:before,.viz-ci:after{content:"";position:absolute;height:13px;width:2px;background:var(--model);top:-5px}.viz-ci:before{left:0}.viz-ci:after{right:0}.viz-dot{position:absolute;top:50%;width:12px;height:12px;border:2px solid var(--panel);background:var(--model);box-shadow:0 0 0 1px var(--model);border-radius:50%;transform:translate(-50%,-50%)}.viz-number{text-align:right;font-size:19px;font-weight:700;color:var(--model);font-variant-numeric:tabular-nums;white-space:nowrap}.viz-axis{position:relative;height:25px;margin-top:7px;font-size:11px;color:var(--muted)}.viz-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}.viz-axis span:first-child{transform:none}.viz-axis span:last-child{transform:translateX(-100%)}.viz-axis-title{text-align:center;color:var(--muted);font-size:12px;margin-top:0}.viz-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:12px 0}.viz-legend span{display:flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;background:var(--teal);border-radius:50%;display:inline-block}.legend-ci{width:22px;border-top:2px solid var(--muted);display:inline-block}.legend-zero{height:15px;border-left:1px dashed var(--muted);display:inline-block}.viz-readout{margin:18px 0 0;padding:14px 16px;background:#102a30;border-left:3px solid var(--teal);border-radius:6px;font-size:14px}.viz-card [hidden]{display:none!important}.viz-card.hide-interval .viz-ci{display:none}.viz-values{margin:14px 0 0;color:var(--muted);font-size:13px}.viz-values summary{cursor:pointer;color:var(--teal)}.viz-values table{min-width:450px}.viz-values .table-scroll{margin-top:10px}@media(max-width:760px){.viz-controls{grid-template-columns:1fr;gap:14px}.viz-options{flex-direction:row;flex-wrap:wrap}.viz-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;min-height:92px}.viz-name-wrap{grid-column:1;grid-row:1}.viz-number{grid-column:2;grid-row:1;font-size:17px}.viz-track{grid-column:1/-1;grid-row:2;height:35px;margin:0 4px}.viz-axis-row{display:block;margin:0 4px}.viz-axis-row>span{display:none}.viz-axis{font-size:10px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#main"><span class="mark" aria-hidden="true">SB</span> SHADOW BANKING / RESEARCH</a>
-<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#sources">Sources</a></div>
+<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#visualization">Explore</a><a href="#sources">Sources</a></div>
 </nav></header>
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -113,7 +116,80 @@ select('baseline');sync();
 document.getElementById('results-controls').hidden=false;
 })();
 </script>
-<!-- Interactive visualization and exam questions will be added here. -->
+<section class="wrap section" id="visualization">
+<div class="eyebrow">04 / Explore the evidence</div><h2>How much did shadow banking change?</h2>
+<p class="small" style="margin-bottom:18px">Imagine two otherwise comparable firms with different financial asset shares before the reform. Move the slider to see how each model translates that difference into an estimated relative change in shadow banking after 2018.</p>
+<div class="card viz-card" id="viz-card">
+<div class="viz-controls" id="viz-controls" hidden><div>
+<label class="range-label" for="exposure-gap">Difference in pre-reform financial asset shares <output class="range-value" id="gap-output" for="exposure-gap">10 pp</output></label>
+<input id="exposure-gap" type="range" min="0" max="20" step="1" value="10" aria-describedby="gap-help">
+<div class="range-ticks" aria-hidden="true"><span>0 pp</span><span>5 pp</span><span>10 pp</span><span>15 pp</span><span>20 pp</span></div>
+<p class="small" id="gap-help" style="margin-top:7px">Example: 15% versus 5% of assets is a 10-percentage-point gap (10 pp).</p>
+</div><div class="viz-options">
+<label><input type="checkbox" id="viz-all"> Include sample-window checks</label>
+<label><input type="checkbox" id="viz-interval" checked> Show 95% confidence intervals</label>
+<button type="button" id="viz-reset" class="viz-reset">Reset view</button>
+</div></div>
+<noscript><p class="small">The default chart compares a 10-percentage-point exposure gap. Enable JavaScript for the interactive controls.</p></noscript>
+<div class="viz-plot" role="group" aria-label="Model comparison: estimated relative change in shadow banking">
+<div class="viz-row" data-model="original" style="--model:#fbbf86"><div class="viz-name-wrap"><div class="viz-name">Original model</div><div class="viz-detail">Full sample, no exposure-specific trend</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:37.94565589747429%;width:24.433133128927395%"></div><div class="viz-dot" style="left:49.6644532147984%"></div></div><div class="viz-number">−10.2%</div></div>
+<div class="viz-row" data-model="trend" style="--model:#5eead4"><div class="viz-name-wrap"><div class="viz-name">Trend-adjusted model</div><div class="viz-detail">Full sample, exposure-specific time trend</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:46.51031122285901%;width:35.2512654104417%"></div><div class="viz-dot" style="left:63.18684126148904%"></div></div><div class="viz-number">−2.1%</div></div>
+<div class="viz-row" data-model="early" style="--model:#a5b4fc" hidden><div class="viz-name-wrap"><div class="viz-name">2014–2019 only</div><div class="viz-detail">Pre-COVID sample window</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:43.59600124657462%;width:26.164361172468553%"></div><div class="viz-dot" style="left:56.13106421703493%"></div></div><div class="viz-number">−6.3%</div></div>
+<div class="viz-row" data-model="exclude" style="--model:#c4b5fd" hidden><div class="viz-name-wrap"><div class="viz-name">Exclude 2018</div><div class="viz-detail">Reform year omitted</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:35.62799537350241%;width:26.482116904019783%"></div><div class="viz-dot" style="left:48.27902602180031%"></div></div><div class="viz-number">−11.0%</div></div>
+<div class="viz-axis-row" aria-hidden="true"><span></span><div class="viz-axis"><span style="left:0%">-40%</span><span style="left:16.666666666666664%">-30%</span><span style="left:33.33333333333333%">-20%</span><span style="left:50%">-10%</span><span style="left:66.66666666666666%">0%</span><span style="left:83.33333333333334%">+10%</span><span style="left:100%">+20%</span></div><span></span></div>
+<div class="viz-axis-row"><span></span><div class="viz-axis-title">Estimated relative change (%)</div><span></span></div>
+</div>
+<div class="viz-legend"><span><i class="legend-dot" aria-hidden="true"></i> Model estimate</span><span id="viz-ci-legend"><i class="legend-ci" aria-hidden="true"></i> Approx. 95% confidence interval</span><span><i class="legend-zero" aria-hidden="true"></i> No estimated difference</span></div>
+<p class="viz-readout" id="viz-readout" aria-live="polite" aria-atomic="true"><strong>At a 10 pp gap:</strong> The original model implies a 10.2% relative decline; the trend-adjusted model implies a 2.1% relative decline. The latter confidence interval includes zero.</p>
+<details class="viz-values"><summary>View exact plotted values (rounded)</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Chart data"><table class="reg-table"><caption>Relative change and approximate 95% interval</caption><thead><tr><th scope="col">Model</th><th scope="col">Estimate</th><th scope="col">Lower bound</th><th scope="col">Upper bound</th></tr></thead><tbody><tr data-value="original"><th scope="row">Original model</th><td>−10.2%</td><td>−17.2%</td><td>−2.6%</td></tr>
+<tr data-value="trend"><th scope="row">Trend-adjusted model</th><td>−2.1%</td><td>−12.1%</td><td>+9.1%</td></tr>
+<tr data-value="early" hidden><th scope="row">2014–2019 only</th><td>−6.3%</td><td>−13.8%</td><td>+1.9%</td></tr>
+<tr data-value="exclude" hidden><th scope="row">Exclude 2018</th><td>−11.0%</td><td>−18.6%</td><td>−2.7%</td></tr></tbody></table></div></details>
+<p class="reg-note">Source: PS3 Table 3 (p. 8), using firm-clustered standard errors. The outcome is in logs: for an exposure gap of d percentage points, the chart calculates 100 × [exp(β × d/100) − 1]. Approximate 95% bounds transform β ± 1.96 × SE in the same way. Estimates use rounded published coefficients and standard errors. The slider rescales the fitted policy interaction; it does not refit the model, predict actual firm outcomes, or include the separate trend term in the policy contrast.</p>
+<p class="reg-note">A confidence interval spanning zero indicates that the data and model do not rule out no differential policy effect at the 5% level. At zero exposure gap, all model-implied contrasts and their intervals are zero by construction.</p>
+</div></section>
+<script>
+(function(){
+const card=document.getElementById('viz-card');
+const models=[{"id":"original","name":"Original model","b":-1.076,"se":0.416,"color":"#fbbf86","detail":"Full sample, no exposure-specific trend"},{"id":"trend","name":"Trend-adjusted model","b":-0.211,"se":0.55,"color":"#5eead4","detail":"Full sample, exposure-specific time trend"},{"id":"early","name":"2014–2019 only","b":-0.653,"se":0.427,"color":"#a5b4fc","detail":"Pre-COVID sample window"},{"id":"exclude","name":"Exclude 2018","b":-1.169,"se":0.455,"color":"#c4b5fd","detail":"Reform year omitted"}];
+const slider=document.getElementById('exposure-gap');
+const output=document.getElementById('gap-output');
+const all=document.getElementById('viz-all');
+const interval=document.getElementById('viz-interval');
+const readout=document.getElementById('viz-readout');
+const pct=(b,d)=>100*Math.expm1(b*d/100);
+const pos=v=>(v+40)/60*100;
+const fmt=v=>(Math.abs(v)<0.005?'0.0':(v<0?'−':'+')+Math.abs(v).toFixed(1))+'%';
+function update(){
+ const d=Number(slider.value);
+ output.value=d+' pp';
+ slider.setAttribute('aria-valuetext',d+' percentage points');
+ models.forEach((m,i)=>{
+  const row=card.querySelector('[data-model="'+m.id+'"]');
+  const vr=card.querySelector('[data-value="'+m.id+'"]');
+  row.hidden=vr.hidden=i>1&&!all.checked;
+  const v=pct(m.b,d),lo=pct(m.b-1.96*m.se,d),hi=pct(m.b+1.96*m.se,d);
+  const ci=row.querySelector('.viz-ci');
+  ci.style.left=pos(lo)+'%';ci.style.width=(pos(hi)-pos(lo))+'%';
+  row.querySelector('.viz-dot').style.left=pos(v)+'%';
+  row.querySelector('.viz-number').textContent=fmt(v);
+  const cells=vr.querySelectorAll('td');
+  [v,lo,hi].forEach((n,j)=>{cells[j].textContent=fmt(n)});
+ });
+ card.classList.toggle('hide-interval',!interval.checked);
+ document.getElementById('viz-ci-legend').hidden=!interval.checked;
+ if(d===0){readout.textContent='At a 0 pp gap, the estimated relative change is zero for every model by construction. This is not a test of the reform’s effectiveness.';}
+ else {readout.textContent='At a '+d+' pp gap: The original model implies a '+Math.abs(pct(models[0].b,d)).toFixed(1)+'% relative decline; the trend-adjusted model implies a '+Math.abs(pct(models[1].b,d)).toFixed(1)+'% relative decline. The latter confidence interval includes zero.';}
+}
+slider.addEventListener('input',update);
+all.addEventListener('change',update);
+interval.addEventListener('change',update);
+document.getElementById('viz-reset').addEventListener('click',()=>{slider.value='10';all.checked=false;interval.checked=true;update();});
+update();
+document.getElementById('viz-controls').hidden=false;
+})();
+</script>
+<!-- Exam questions will be added here. -->
 <section class="wrap section" id="sources"><div class="eyebrow">Sources</div><h2>Research behind the dashboard</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Tables 2 and 3 (pp. 4 and 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section>
 </main><footer><div class="wrap">Empirical Methods · University of Zurich · HS 2026 · Student replication project</div></footer>
 </body>
