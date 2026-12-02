@@ -8,13 +8,16 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#111c2d;--line:#29384c;--ink:#eef4fb;--muted:#aab9cc;--teal:#5eead4;--amber:#fbbf86;--max:1120px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:5px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.top{border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:74px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-size:14px;font-weight:750;letter-spacing:.04em}.mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #37655f;border-radius:9px;color:var(--teal);background:#112e32}nav .links{display:flex;gap:24px;flex-wrap:wrap}nav .links a{font-size:14px;color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--teal)}.hero{padding:76px 0 40px;background:radial-gradient(ellipse at 90% 0%,#123039 0%,transparent 55%)}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--teal)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-.045em;max-width:900px;margin:18px 0 20px}h1 span{color:var(--teal)}.lead{max-width:780px;font-size:clamp(17px,2vw,21px);color:var(--muted);margin-bottom:24px}.meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.meta span+span:before{content:"/";margin-right:12px;color:#60728b}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 auto 48px}.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px}.metric{font-size:clamp(32px,4vw,46px);font-weight:750;line-height:1.2;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:10px 0}.label{color:var(--muted);font-size:13px;font-weight:650}.small{color:var(--muted);font-size:14px;margin-bottom:0}.teal{color:var(--teal)}.amber{color:var(--amber)}.section{margin:0 auto 48px;scroll-margin-top:28px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.2;margin-bottom:18px}h3{font-size:18px;line-height:1.35;margin-bottom:10px}.summary{display:grid;grid-template-columns:1.7fr 1fr;gap:20px}.summary p{color:var(--muted)}.summary p:last-child{margin-bottom:0}.takeaway{border-left:3px solid var(--teal);background:#102a30}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.fact-number{font-size:27px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:5px}.citation{font-size:14px;color:var(--muted);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:13px}.skip{position:absolute;left:-10000px}.skip:focus{left:16px;top:10px;background:var(--panel);padding:12px;z-index:5}@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding:46px 0 26px}.metrics,.summary,.facts{grid-template-columns:1fr}.card{padding:20px}.metrics,.section{margin-bottom:30px}nav .links{gap:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.results-controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px}.switcher{display:flex;flex-wrap:wrap;gap:5px;background:var(--bg);padding:5px;border:1px solid var(--line);border-radius:10px}.switcher button{font:inherit;font-size:14px;font-weight:650;color:var(--muted);background:transparent;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}.switcher button[aria-pressed="true"]{background:#183c40;color:var(--teal)}.table-options{display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:13px}.table-options label{display:flex;align-items:center;gap:7px;cursor:pointer}.table-options input{accent-color:var(--teal);width:16px;height:16px}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}.reg-table{border-collapse:collapse;width:100%;min-width:690px;font-size:14px;font-variant-numeric:tabular-nums}.reg-table caption{text-align:left;padding:14px 16px;color:var(--muted);font-size:13px}.reg-table th,.reg-table td{padding:12px 14px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.reg-table thead th{background:#152237;color:var(--ink);font-size:13px;white-space:nowrap}.reg-table th:first-child{text-align:left;min-width:175px}.reg-table tbody th{font-weight:550;color:var(--muted)}.reg-table .key-row th,.reg-table .key-row td{background:#162d35;color:var(--teal);font-weight:700}.reg-table .se{display:block;color:var(--muted);font-size:12px;font-weight:400}.reg-table .stars{font-size:11px;vertical-align:super;letter-spacing:1px}.reg-table .meta-row td{color:var(--muted)}.reg-note{color:var(--muted);font-size:13px;margin:14px 0 0}.reg-explain{margin:18px 0 0;padding:14px 16px;background:#102a30;border-left:3px solid var(--teal);border-radius:6px;color:var(--ink);font-size:14px}.results-card [hidden]{display:none!important}.results-card.hide-se .se{display:none}.results-card.hide-controls .control-row{display:none}.reg-panel+.reg-panel{margin-top:24px}.reg-panel h3{margin-bottom:12px}@media(max-width:760px){.results-controls{align-items:flex-start}.reg-table{min-width:650px}.results-card{padding:16px}.switcher button{padding:8px 10px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#main"><span class="mark" aria-hidden="true">SB</span> SHADOW BANKING / RESEARCH</a>
-<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#sources">Sources</a></div>
+<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#sources">Sources</a></div>
 </nav></header>
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -44,8 +47,74 @@
 <div class="facts"><article class="card"><div class="fact-number">3,008</div><div class="label">Firms</div><p class="small">Listed Chinese non-financial firms in the main regression.</p></article><article class="card"><div class="fact-number">27,570</div><div class="label">Firm-year observations</div><p class="small">Common sample for the baseline and trend-adjusted models.</p></article><article class="card"><div class="fact-number">2014–2023</div><div class="label">Study period</div><p class="small">Pre-reform exposure is measured from 2014 through 2017.</p></article></div>
 <p class="small" style="margin-top:18px">The approach compares changes in firms' shadow banking activity according to their pre-reform financial asset share. It accounts for persistent differences between firms and common changes across years. Its causal interpretation depends on comparable trends in the absence of the policy.</p>
 </section>
-<!-- Interactive regression results and visualization will be added here in the next steps. -->
-<section class="wrap section" id="sources"><div class="eyebrow">Sources</div><h2>Research behind the dashboard</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Table 3 (p. 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section>
+<section class="wrap section" id="results">
+<div class="eyebrow">03 / Regression results</div><h2>Does the conclusion survive a different model?</h2>
+<p class="small" style="margin-bottom:18px">Explore how the estimated relationship changes as we add firm characteristics, adjust for different trends, or change the years included in the analysis. The highlighted row measures the estimated change associated with higher pre-reform exposure.</p>
+<div class="card results-card" id="results-card">
+<div class="results-controls" id="results-controls" hidden>
+<div class="switcher" role="group" aria-label="Choose regression table">
+<button type="button" data-panel="baseline" aria-controls="panel-baseline" aria-pressed="true">Baseline replication</button>
+<button type="button" data-panel="robust" aria-controls="panel-robust" aria-pressed="false">Robustness &amp; extension</button>
+</div>
+<div class="table-options">
+<label><input type="checkbox" id="show-se" checked> Standard errors</label>
+<label id="controls-option"><input type="checkbox" id="show-controls"> All control coefficients</label>
+</div></div>
+<div class="reg-panel" id="panel-baseline"><h3>Baseline replication</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="PS3 Table 2 · page 4"><table class="reg-table"><caption>PS3 Table 2 · page 4 · Dependent variable: log of corporate shadow banking activity</caption><thead><tr><th scope="col">Variable</th><th scope="col">(1) No controls</th><th scope="col">(2) + Age, Lev</th><th scope="col">(3) + ROA, ROE, ATO</th><th scope="col">(4) All controls</th></tr></thead><tbody><tr class="key-row"><th scope="row">PreFin × Post</th><td>−1.367<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.245)</span></td><td>−1.052<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.249)</span></td><td>−1.045<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.249)</span></td><td>−1.076<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.249)</span></td></tr>
+<tr class="control-row"><th scope="row">Firm age</th><td aria-label="Not included">—</td><td>0.321<sup class="stars" aria-label="p less than 0.10">*</sup><span class="se">(0.175)</span></td><td>0.353<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.176)</span></td><td>0.404<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.177)</span></td></tr>
+<tr class="control-row"><th scope="row">Leverage</th><td aria-label="Not included">—</td><td>0.882<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.066)</span></td><td>0.935<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.071)</span></td><td>0.894<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.072)</span></td></tr>
+<tr class="control-row"><th scope="row">Return on assets (ROA)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.535<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.252)</span></td><td>−0.398<span class="se">(0.257)</span></td></tr>
+<tr class="control-row"><th scope="row">Return on equity (ROE)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.215<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.102)</span></td><td>0.170<sup class="stars" aria-label="p less than 0.10">*</sup><span class="se">(0.102)</span></td></tr>
+<tr class="control-row"><th scope="row">Asset turnover (ATO)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.242<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.035)</span></td><td>−0.249<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.036)</span></td></tr>
+<tr class="control-row"><th scope="row">Cash flow</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.746<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.128)</span></td></tr>
+<tr class="control-row"><th scope="row">Growth</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.063<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.020)</span></td></tr>
+<tr class="control-row"><th scope="row">Largest shareholder (Top1)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.046<span class="se">(0.130)</span></td></tr>
+<tr class="meta-row"><th scope="row">Firm fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr class="meta-row"><th scope="row">Year fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr class="meta-row"><th scope="row">Observations</th><td>28,665</td><td>27,694</td><td>27,572</td><td>27,570</td></tr></tbody></table></div>
+<p class="reg-note">Conventional (non-clustered) standard errors in parentheses. *** p &lt; 0.01; ** p &lt; 0.05; * p &lt; 0.10 (two-sided). A dash means the variable is not included. Each specification uses its own available sample.</p>
+<p class="reg-explain"><strong>What to notice:</strong> The negative association remains across all four specifications. In model (4), a 10-percentage-point higher pre-reform financial asset share corresponds to an estimated 10.2% relative decline in shadow banking after the reform.</p>
+</div>
+<div class="reg-panel" id="panel-robust"><h3>Robustness checks and our extension</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="PS3 Table 3 · page 8"><table class="reg-table"><caption>PS3 Table 3 · page 8 · Dependent variable: log of corporate shadow banking activity</caption><thead><tr><th scope="col">Variable</th><th scope="col">(1) Original</th><th scope="col">(2) Trend-adjusted</th><th scope="col">(3) 2014–2019</th><th scope="col">(4) Exclude 2018</th></tr></thead><tbody><tr class="key-row"><th scope="row">PreFin × Post</th><td>−1.076<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.416)</span></td><td>−0.211<span class="se">(0.550)</span></td><td>−0.653<span class="se">(0.427)</span></td><td>−1.169<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.455)</span></td></tr>
+<tr class=""><th scope="row">PreFin × (year − 2014)</th><td aria-label="Not included">—</td><td>−0.152<span class="se">(0.096)</span></td><td aria-label="Not included">—</td><td aria-label="Not included">—</td></tr>
+<tr class="meta-row"><th scope="row">Eight control variables</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr class="meta-row"><th scope="row">Firm fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr class="meta-row"><th scope="row">Year fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr class="meta-row"><th scope="row">Observations</th><td>27,570</td><td>27,570</td><td>15,687</td><td>24,573</td></tr>
+<tr class="meta-row"><th scope="row">Firms</th><td>3,008</td><td>3,008</td><td>3,008</td><td>3,008</td></tr></tbody></table></div>
+<p class="reg-note">Firm-clustered standard errors in parentheses for every column. *** p &lt; 0.01; ** p &lt; 0.05; * p &lt; 0.10. All models include the same eight controls. Columns (1) and (2) use an identical sample; columns (3) and (4) change the time window.</p>
+<p class="reg-explain"><strong>What to notice:</strong> Adding an exposure-specific time trend reduces the coefficient from −1.076 to −0.211, and it is no longer statistically significant. The 2014–2019 estimate is also statistically insignificant, while excluding 2018 yields a significant negative estimate. These findings weaken the certainty of a causal interpretation without proving that the reform had no effect.</p>
+</div>
+<p class="reg-note">These switches display already estimated specifications from our report, not newly fitted regressions. The baseline and robustness tables use different standard error methods; compare their precision accordingly.</p>
+</div></section>
+<script>
+(function(){
+const card=document.getElementById('results-card');
+const buttons=Array.from(card.querySelectorAll('[data-panel]'));
+const panels=Array.from(card.querySelectorAll('.reg-panel'));
+const se=document.getElementById('show-se');
+const controls=document.getElementById('show-controls');
+const option=document.getElementById('controls-option');
+function select(key){
+  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.panel===key)));
+  panels.forEach(panel=>{panel.hidden=panel.id!=='panel-'+key;});
+  option.hidden=key!=='baseline';
+}
+function sync(){
+  card.classList.toggle('hide-se',!se.checked);
+  card.classList.toggle('hide-controls',!controls.checked);
+}
+buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.panel)));
+se.addEventListener('change',sync);
+controls.addEventListener('change',sync);
+select('baseline');sync();
+document.getElementById('results-controls').hidden=false;
+})();
+</script>
+<!-- Interactive visualization and exam questions will be added here. -->
+<section class="wrap section" id="sources"><div class="eyebrow">Sources</div><h2>Research behind the dashboard</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Tables 2 and 3 (pp. 4 and 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section>
 </main><footer><div class="wrap">Empirical Methods · University of Zurich · HS 2026 · Student replication project</div></footer>
 </body>
 </html>
