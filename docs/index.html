@@ -46,13 +46,42 @@ h1{font-size:clamp(40px,5.2vw,68px);line-height:1.04;max-width:830px;margin:20px
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}nav{min-height:auto;padding:15px 0}.hero{padding:38px 0 30px}.hero-grid,.summary,.method-note{grid-template-columns:1fr;gap:22px}.hero-note{padding-left:15px}.lead{font-size:17px}.metrics{grid-template-columns:1fr;margin-bottom:36px}.metrics .card{padding:18px 21px}.metrics .card+.card{border-left:0;border-top:1px solid var(--line)}.section{margin-bottom:37px}.facts{grid-template-columns:1fr}.card{padding:20px}.timeline{padding:18px 15px}.time-grid{grid-template-columns:1.1fr .8fr 1.1fr}.time-segment span{font-size:11px}.time-segment b{font-size:12px}.exam-question{padding:20px}.exam-question h3{font-size:23px}.results-card,.viz-card{padding:16px}.hero-cta{margin-bottom:16px}}
 @media print{body{background:#fff;color:#000}.top,.hero-cta,.results-controls,.viz-controls,footer{display:none}.wrap{width:100%}.card{break-inside:avoid}.section{margin-bottom:24px}.hero{padding:12px 0}.hero-grid{grid-template-columns:1fr}}
 
+
+/* Final teaching-case refinements */
+.finding-metrics{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:26px}
+.finding-heading,.finding-foot{grid-column:1/-1;padding:23px 27px}
+.finding-heading{border-bottom:1px solid var(--line)}
+.finding-heading h2{font-size:clamp(27px,3.2vw,37px);margin:6px 0 9px}
+.finding-heading p{font-size:14px;color:var(--muted);max-width:780px;margin:0}
+.finding-metrics .card{min-width:0}
+.finding-foot{border-top:1px solid var(--line);background:#f5f7f3}
+.finding-foot p{font-size:14px;max-width:930px;margin:0 0 9px;color:var(--ink)}
+.finding-foot .finding-source{font-size:12px;color:var(--muted);margin:0}
+.conclusion-intro{max-width:850px;margin-bottom:19px}
+.limits-list{margin:0;display:grid;gap:0}
+.limits-list>div{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2fr);gap:25px;padding:17px 0;border-bottom:1px solid var(--line)}
+.limits-list>div:first-child{padding-top:0}
+.limits-list>div:last-child{border:0;padding-bottom:0}
+.limits-list dt{font-weight:650;font-size:14px;display:flex;align-items:baseline;gap:11px;color:var(--ink)}
+.limit-index{font-size:11px;color:var(--crimson);font-weight:700;font-variant-numeric:tabular-nums}
+.limits-list dd{margin:0;font-size:14px;color:#46515a}
+.limits-card .reg-note{padding-top:16px;margin-top:17px;border-top:1px solid var(--line)}
+.verdict{margin-top:18px;background:#fff;border-top:3px solid var(--crimson);padding:26px 29px}
+.verdict h3{font:400 clamp(26px,3.3vw,39px)/1.2 var(--serif);letter-spacing:-.03em;margin:9px 0 23px}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.verdict-grid>div+div{border-left:1px solid var(--line);padding-left:22px}
+.verdict h4{font-size:14px;margin:0 0 8px}
+.verdict-grid p,.verdict-next{color:#46515a;font-size:14px;margin:0}
+.verdict-next{border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
+@media(max-width:760px){.finding-metrics{grid-template-columns:1fr;margin-top:16px}.finding-heading,.finding-foot{padding:20px}.limits-list>div{grid-template-columns:1fr;gap:8px;padding:14px 0}.limits-list dd{padding-left:25px}.verdict{padding:20px}.verdict-grid{grid-template-columns:1fr;gap:15px}.verdict-grid>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:15px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="wrap" aria-label="Main navigation">
 <a class="brand" href="#main"><span class="mark" aria-hidden="true">E</span><span>EMPIRICAL METHODS<small>University of Zurich · Research case</small></span></a>
-<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#visualization">Explore</a><a href="#questions">Practice</a><a href="#sources">Sources</a></div>
+<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#visualization">Explore</a><a href="#conclusion">Conclusion</a><a href="#questions">Practice</a><a href="#sources">Sources</a></div>
 </nav></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
@@ -63,10 +92,12 @@ h1{font-size:clamp(40px,5.2vw,68px);line-height:1.04;max-width:830px;margin:20px
 <div class="meta"><span>University of Zurich</span><span>Empirical Methods · HS 2026</span><span>Replication &amp; extension</span></div></div>
 <aside class="hero-note"><div class="eyebrow">The identification problem</div><h2>What would have happened without the reform?</h2><p>When every firm faces a national policy, the challenge is to separate its effect from trends that would have occurred anyway.</p><a href="#study">Understand the research design →</a></aside>
 </div></section>
-<section class="wrap metrics" aria-label="Key findings">
-<article class="card"><div class="label">Baseline policy coefficient</div><div class="metric amber">−1.076</div><p class="small">Original specification replicated; statistically significant.</p></article>
-<article class="card"><div class="label">Trend-adjusted coefficient</div><div class="metric teal">−0.211</div><p class="small">Our extension; not statistically significant at conventional levels.</p></article>
-<article class="card"><div class="label">Reduction in coefficient magnitude</div><div class="metric">80.4%</div><p class="small">Same sample, additional exposure-specific time trend; not a measure of actual volume reduction.</p></article>
+<section class="wrap metrics finding-metrics" aria-labelledby="finding-title">
+<div class="finding-heading"><div class="eyebrow">The central finding</div><h2 id="finding-title">Same data. Different conclusions.</h2><p>Imagine two firms with pre-reform financial asset shares of 15% and 5%. How much more did shadow banking change in the higher-exposure firm after the reform?</p></div>
+<article class="card"><div class="label">Original model</div><div class="metric amber">−10.2%</div><p class="small">Estimated relative change associated with the reform. Approximate 95% interval: −17.2% to −2.6%.</p></article>
+<article class="card"><div class="label">Our trend-adjusted model</div><div class="metric teal">−2.1%</div><p class="small">Estimated relative change after accounting for differential trends. Approximate 95% interval: −12.1% to +9.1%.</p></article>
+<article class="card"><div class="label">Smaller estimated coefficient</div><div class="metric">80.4%</div><p class="small">Reduction in the magnitude of the policy coefficient, not in actual shadow banking activity.</p></article>
+<div class="finding-foot"><p><strong>Why it matters:</strong> With the additional trend, the estimate is much smaller and the interval includes zero. The data no longer clearly distinguish a reduction from no differential effect in that model.</p><p class="finding-source">Illustrative 10-percentage-point exposure gap; both models use the same 27,570 observations. Percentage contrasts and approximate confidence intervals are calculated from PS3 Table 3 using firm-clustered standard errors. <a href="#visualization">Explore other exposure gaps.</a></p></div>
 </section>
 <section class="wrap section" id="overview">
 <div class="eyebrow">01 / Research question</div>
@@ -225,8 +256,32 @@ update();
 document.getElementById('viz-controls').hidden=false;
 })();
 </script>
+<section class="wrap section" id="conclusion">
+<div class="eyebrow">05 / Assess the evidence</div>
+<h2>What can we really conclude?</h2>
+<p class="small conclusion-intro">Matching a published regression is an important first step. Establishing that the reform caused the decline requires stronger assumptions. Here are five reasons to interpret the evidence with care.</p>
+<div class="card limits-card">
+<dl class="limits-list">
+<div><dt><span class="limit-index" aria-hidden="true">01</span>Different trends before 2018</dt><dd>Firms with more financial assets may already have been reducing shadow banking faster. Our joint pre-trend test (p = 0.031) raises concerns about the baseline comparison.</dd></div>
+<div><dt><span class="limit-index" aria-hidden="true">02</span>Other economic shocks</dt><dd>Regulatory changes in 2017, the trade war beginning in 2018 and COVID-19 from 2020 complicate attribution. Year fixed effects do not absorb shocks that affect high- and low-exposure firms differently.</dd></div>
+<div><dt><span class="limit-index" aria-hidden="true">03</span>Missing financial activity</dt><dd>The original code replaces missing components of the outcome with zero. If those observations represent unreported activity rather than true zeros, the measure of shadow banking may be distorted. The direction of any resulting bias is uncertain.</dd></div>
+<div><dt><span class="limit-index" aria-hidden="true">04</span>Exposure is not randomly assigned</dt><dd>Firms choose their financial asset holdings. Differences in size, industry or ownership may generate different trends that firm fixed effects alone cannot eliminate.</dd></div>
+<div><dt><span class="limit-index" aria-hidden="true">05</span>Our extension also has limitations</dt><dd>The added linear trend is estimated over the full period. It could absorb gradual effects of the reform itself, and it may not capture nonlinear shocks. A smaller coefficient is not proof that the policy was ineffective.</dd></div>
+</dl>
+<p class="reg-note">Source: PS3 replication report, Sections 5–6, pp. 6–8.</p>
+</div>
+<article class="card verdict">
+<div class="eyebrow">Research verdict</div><h3>Replication successful. Causality uncertain.</h3>
+<div class="verdict-grid">
+<div><h4>What we replicated</h4><p>The negative association between pre-reform financial exposure and the post-reform change in corporate shadow banking.</p></div>
+<div><h4>What we challenged</h4><p>Whether that association can confidently be attributed to the regulation. Adding differential trends weakens the evidence for a causal effect.</p></div>
+<div><h4>What we learned</h4><p>Reproducing a statistically significant result is not the same as establishing a credible causal effect.</p></div>
+</div>
+<p class="verdict-next"><strong>Where next?</strong> A stronger design would measure exposure to the specific asset classes targeted by the reform, rather than overall financial assets, and better account for anticipatory effects and overlapping policy changes.</p>
+</article>
+</section>
 <section class="wrap section" id="questions">
-<div class="eyebrow">05 / Test your understanding</div>
+<div class="eyebrow">06 / Test your understanding</div>
 <h2>Think like an empirical economist</h2>
 <p class="small exam-intro">Three practice questions inspired by the HS 2026 Empirical Methods mock exam, progressing from coefficient interpretation to identification and omitted variable bias. Try answering before revealing the suggested solution. Use the regression table and chart above to check your reasoning afterwards. No calculator is necessary; approximations are sufficient.</p>
 <div class="exam-grid">
