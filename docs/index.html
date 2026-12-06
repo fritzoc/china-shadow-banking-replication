@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Shadow Banking | Empirical Methods PS4</title>
-<meta name="description" content="A replication and extension of research on China's 2018 asset management reform.">
+<meta content="A replication and extension of research on China's 2018 asset management reform." name="description"/>
 <style>
 :root{color-scheme:light;--bg:#f6f4ef;--panel:#ffffff;--line:#d9d6cf;--ink:#20272e;--muted:#525e66;--teal:#176457;--amber:#922c40;--max:1120px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--teal);text-underline-offset:4px}a:focus-visible,button:focus-visible{outline:2px solid var(--teal);outline-offset:5px}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.top{border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:74px;flex-wrap:wrap;padding:12px 0}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);font-size:14px;font-weight:750;letter-spacing:.04em}.mark{display:grid;place-items:center;width:36px;height:36px;border:1px solid #c1b8ad;border-radius:9px;color:var(--teal);background:#f2e7e7}nav .links{display:flex;gap:24px;flex-wrap:wrap}nav .links a{font-size:14px;color:var(--muted);text-decoration:none}nav .links a:hover{color:var(--teal)}.hero{padding:76px 0 40px;background:radial-gradient(ellipse at 90% 0%,#f4e8e4 0%,transparent 55%)}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:var(--teal)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(36px,6vw,68px);line-height:1.08;letter-spacing:-.045em;max-width:900px;margin:18px 0 20px}h1 span{color:var(--teal)}.lead{max-width:780px;font-size:clamp(17px,2vw,21px);color:var(--muted);margin-bottom:24px}.meta{font-size:13px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}.meta span+span:before{content:"/";margin-right:12px;color:#a19a90}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 auto 48px}.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px}.metric{font-size:clamp(32px,4vw,46px);font-weight:750;line-height:1.2;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin:10px 0}.label{color:var(--muted);font-size:13px;font-weight:650}.small{color:var(--muted);font-size:14px;margin-bottom:0}.teal{color:var(--teal)}.amber{color:var(--amber)}.section{margin:0 auto 48px;scroll-margin-top:28px}h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;line-height:1.2;margin-bottom:18px}h3{font-size:18px;line-height:1.35;margin-bottom:10px}.summary{display:grid;grid-template-columns:1.7fr 1fr;gap:20px}.summary p{color:var(--muted)}.summary p:last-child{margin-bottom:0}.takeaway{border-left:3px solid var(--teal);background:#edf4f0}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.fact-number{font-size:27px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:5px}.citation{font-size:14px;color:var(--muted);overflow-wrap:anywhere}footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:13px}.skip{position:absolute;left:-10000px}.skip:focus{left:16px;top:10px;background:var(--panel);padding:12px;z-index:5}@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding:46px 0 26px}.metrics,.summary,.facts{grid-template-columns:1fr}.card{padding:20px}.metrics,.section{margin-bottom:30px}nav .links{gap:16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -113,32 +114,60 @@ h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em}
 .exam-question h3{font-size:24px}
 @media(max-width:760px){.hero-grid,.summary{grid-template-columns:1fr;gap:22px}.hero{padding:32px 0 26px}.section{margin-bottom:32px}.finding-metrics{margin-top:15px;margin-bottom:32px}.hero-note{padding-left:15px}.lead{font-size:16px}nav .links{gap:12px}}
 
+
+/* Page navigation and contents; uses the existing academic design tokens. */
+.site-page[hidden]{display:none!important}
+nav .links{gap:18px;align-items:center}
+nav .links a{padding:8px 0 6px;border-bottom:2px solid transparent;line-height:1.4}
+nav .links a[aria-current="page"]{color:var(--crimson);border-color:var(--crimson);font-weight:650}
+nav .links a:hover{text-decoration:none;border-color:#bda0a6}
+.home-contents{margin-top:32px;margin-bottom:60px}
+.contents-intro{max-width:790px;margin-bottom:22px}
+.contents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.contents-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);padding:26px 28px;border-top:2px solid #b5b0a6;min-width:0}
+.contents-card.primary-contents{border-top-color:var(--crimson)}
+.contents-card:hover{border-color:var(--crimson);background:#fdfbf9}
+.contents-card h3{font:400 26px/1.25 var(--serif);letter-spacing:-.02em;margin:12px 0 10px}
+.contents-card p{font-size:14px;color:var(--muted);margin:0 0 18px}
+.contents-link{margin-top:auto;font-size:13px;font-weight:650;color:var(--teal)}
+.contents-card:hover .contents-link{text-decoration:underline;text-underline-offset:4px}
+.page-heading{background:#fff;border-bottom:1px solid var(--line);padding:36px 0 26px;margin-bottom:30px}
+.page-heading h1{font-size:clamp(32px,4.6vw,53px);margin:12px 0 13px;max-width:100%}
+.page-heading .lead{margin:0;max-width:800px}
+.identification-note{margin-top:16px;padding:20px 24px}
+.identification-note p{font-size:14px;color:#46515a;margin:0}
+.diagnostic-grid .identification-note{margin-top:0}
+.cross-link,.page-next{font-size:14px;font-weight:650;margin-top:20px;margin-bottom:0}
+.page-next{margin:0 auto 38px;border-top:1px solid var(--line);padding-top:15px;text-align:right}
+.site-page .finding-metrics{margin-top:0}
+@media(max-width:900px){nav .links{gap:14px}}
+@media(max-width:760px){nav .links{gap:6px 15px}nav .links a{font-size:13px}.contents-grid{grid-template-columns:1fr}.contents-card{padding:21px}.contents-card h3{font-size:24px}.home-contents{margin-top:25px;margin-bottom:36px}.page-heading{padding:25px 0 21px;margin-bottom:24px}.page-next{margin-bottom:25px}}
+@media print{.site-page[hidden]{display:block!important}.page-heading{padding:12px 0;margin:0 0 15px}.contents-grid,.page-next,.cross-link{display:none}.home-contents{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><nav class="wrap" aria-label="Main navigation">
-<a class="brand" href="#main"><span class="mark" aria-hidden="true">EM</span><span>Empirical Methods<small>University of Zurich · Autumn 2026</small></span></a>
-<div class="links"><a href="#overview">Overview</a><a href="#study">The study</a><a href="#results">Results</a><a href="#visualization">Explore</a><a href="#conclusion">Conclusion</a><a href="#questions">Practice</a><a href="#sources">Sources</a></div>
+<header class="top"><nav aria-label="Main navigation" class="wrap">
+<a class="brand" href="#home"><span aria-hidden="true" class="mark">EM</span><span>Empirical Methods<small>University of Zurich · Autumn 2026</small></span></a>
+<div class="links"><a aria-current="page" data-nav="home" href="#home">Home</a><a data-nav="replication" href="#replication">Original study &amp; replication</a><a data-nav="issues" href="#issues">Econometric issues</a><a data-nav="extension" href="#extension">Extension</a><a data-nav="additional" href="#additional">Additional analysis &amp; practice</a></div>
 </nav></header>
-<main id="main">
-<section class="hero"><div class="wrap hero-grid">
+<main id="main"><div aria-label="Home" class="site-page" data-page="home" id="home"><section class="hero"><div class="wrap hero-grid">
 <div><div class="eyebrow">A student replication project · PS3 &amp; PS4</div>
 <h1>Did China’s 2018 reform reduce <span>corporate shadow banking?</span></h1>
-<p class="lead">In our Empirical Methods course, we replicated a recent paper by Zhou et al. (2026) on China’s asset management reform. We were able to reproduce its main regression results in Python. What interested us next was how much of the estimated effect survives when we allow firms to follow different trends.</p>
-<a class="hero-cta" href="#visualization">See our results <span aria-hidden="true">↓</span></a>
+<p class="lead">In our Empirical Methods course, we successfully replicated the main regression results of Zhou et al. (2026) on China’s asset management reform in Python. We then examined the econometric assumptions behind these findings and extended the analysis to allow firms to follow different trends.</p>
+<a class="hero-cta" href="#replication">Start with the original study and replication <span aria-hidden="true">→</span></a>
 <div class="meta"><span>University of Zurich</span><span>Empirical Methods · HS 2026</span><span>Replication &amp; extension</span></div></div>
-<aside class="hero-note"><div class="eyebrow">Our question</div><h2>What if the decline had already started?</h2><p>Since the reform applied nationwide, there is no straightforward untreated group. We therefore look at whether the differences between more and less exposed firms can plausibly be attributed to the policy.</p><a href="#study">How the comparison works →</a></aside>
-</div></section>
-<section class="wrap metrics finding-metrics" aria-labelledby="finding-title">
-<div class="finding-heading"><div class="eyebrow">The central finding</div><h2 id="finding-title">What changes when we add a time trend?</h2><p>Imagine two firms with pre-reform financial asset shares of 15% and 5%. How much more did shadow banking change in the higher-exposure firm after the reform?</p></div>
-<article class="card"><div class="label">Original model</div><div class="metric amber">−10.2%</div><p class="small">Estimated relative change associated with the reform. Approximate 95% interval: −17.2% to −2.6%.</p></article>
-<article class="card"><div class="label">Our trend-adjusted model</div><div class="metric teal">−2.1%</div><p class="small">Estimated relative change after accounting for differential trends. Approximate 95% interval: −12.1% to +9.1%.</p></article>
-<article class="card"><div class="label">Smaller estimated coefficient</div><div class="metric">80.4%</div><p class="small">Reduction in the magnitude of the policy coefficient, not in actual shadow banking activity.</p></article>
-<div class="finding-foot"><p>The estimate becomes much smaller once we account for differential trends. More importantly, the confidence interval now includes zero. We can no longer reject a zero policy coefficient at the 5% level in this specification.</p><p class="finding-source">Illustrative 10-percentage-point exposure gap; both models use the same 27,570 observations. Percentage contrasts and approximate confidence intervals are calculated from PS3 Table 3 using firm-clustered standard errors. <a href="#visualization">Explore other exposure gaps.</a></p></div>
-</section>
-<section class="wrap section" id="overview">
-<div class="eyebrow">01 / Research question</div>
+<aside class="hero-note"><div class="eyebrow">Beyond the replication</div><h2>What if the decline had already started?</h2><p>Since the reform applied nationwide, there is no straightforward untreated group. We therefore look at whether the differences between more and less exposed firms can plausibly be attributed to the policy.</p><a href="#issues">Explore the econometric issues →</a></aside>
+</div></section><section aria-labelledby="contents-title" class="wrap section home-contents">
+<div class="eyebrow">Project contents</div><h2 id="contents-title">From replication to interpretation</h2>
+<p class="small contents-intro">Follow the project in order, or select a section to explore its results, methodological discussion and practice material.</p>
+<div class="contents-grid">
+<a class="card contents-card primary-contents" href="#replication"><div class="eyebrow">01 / Original study &amp; replication</div><h3>Reproducing the authors’ findings</h3><p>The research question, data, identification strategy and baseline regressions. Our Python estimates closely match the original results.</p><span class="contents-link">Read the replication <span aria-hidden="true">→</span></span></a>
+<a class="card contents-card" href="#issues"><div class="eyebrow">02 / Econometric issues</div><h3>Assessing the identifying assumptions</h3><p>Pre-reform trends, competing shocks, the outcome measure, non-random exposure and the placebo test.</p><span class="contents-link">Examine the issues <span aria-hidden="true">→</span></span></a>
+<a class="card contents-card" href="#extension"><div class="eyebrow">03 / Extension</div><h3>Accounting for differential trends</h3><p>Our trend-adjusted specification, robustness checks and an interactive comparison of the estimated effects.</p><span class="contents-link">Explore the extension <span aria-hidden="true">→</span></span></a>
+<a class="card contents-card" href="#additional"><div class="eyebrow">04 / Additional analysis &amp; practice</div><h3>Interpreting the evidence</h3><p>Our overall conclusion, possible next steps, three practice questions with suggested solutions, and the sources.</p><span class="contents-link">Review and practise <span aria-hidden="true">→</span></span></a>
+</div></section></div><div aria-label="Original study and replication" class="site-page" data-page="replication" id="replication"><header class="page-heading"><div class="wrap"><div class="eyebrow">01 / Student replication project</div><h1>Original study and replication</h1><p class="lead">The original research question, identification strategy and our reproduction of the authors’ baseline regression results.</p></div></header><section class="wrap section" id="overview">
+<div class="eyebrow">01.1 / Research question</div>
 <h2>The paper and its research question</h2>
 <div class="summary">
 <article class="card"><h3>What is corporate shadow banking?</h3>
@@ -147,37 +176,32 @@ h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em}
 <p>We reproduced the baseline regressions and examined the original replication code, including the parallel-trends and placebo checks. Our extension adds a time trend that varies with firms’ initial financial exposure.</p>
 </article>
 <aside class="card takeaway"><h3 class="teal">What we found</h3><p>We obtain almost the same baseline estimates as the authors. However, our additional trend specification produces a much smaller and statistically insignificant coefficient. We are therefore more cautious about interpreting the original result as causal.</p></aside>
-</div></section>
-<section class="wrap section" id="study">
-<div class="eyebrow">02 / Data &amp; approach</div><h2>Data and identification strategy</h2>
+</div></section><section class="wrap section" id="study">
+<div class="eyebrow">01.2 / Data &amp; approach</div><h2>Data and identification strategy</h2>
 <div class="facts"><article class="card"><div class="fact-number">3,008</div><div class="label">Firms</div><p class="small">Listed Chinese non-financial firms in the main regression.</p></article><article class="card"><div class="fact-number">27,570</div><div class="label">Firm-year observations</div><p class="small">Common sample for the baseline and trend-adjusted models.</p></article><article class="card"><div class="fact-number">2014–2023</div><div class="label">Study period</div><p class="small">Pre-reform exposure is measured from 2014 through 2017.</p></article></div>
 <p class="small" style="margin-top:18px">The approach compares changes in firms' shadow banking activity according to their pre-reform financial asset share. It accounts for persistent differences between firms and common changes across years. Its causal interpretation depends on comparable trends in the absence of the policy.</p>
 <div class="project-work"><h3>What we did in the replication</h3><p>We started from the authors’ Stata replication package, reconstructed the analysis dataset from the raw files in Python, and compared our results with the published baseline regressions. We then reproduced the event-study and placebo checks and estimated an alternative model with an exposure-specific time trend.</p><p class="small">Our original analysis scripts are available in the <a href="https://github.com/fritzoc/china-shadow-banking-replication/tree/main/src">GitHub repository</a>. See our PS3 report, Appendix A, for the data construction and estimation code.</p></div>
-<div class="timeline"><h3>The policy in time</h3><div class="time-grid" role="group" aria-label="Study timeline from 2014 through 2023"><div class="time-segment"><b>2014–2017</b><span>Pre-reform exposure measured</span></div><div class="time-segment reform"><b>2018</b><span>New asset management rules</span></div><div class="time-segment post"><b>2019–2023</b><span>Remaining post-reform years</span></div></div><p class="time-note">The post-reform indicator includes 2018. The 2014–2019 robustness model ends before COVID-19. Timeline is schematic.</p></div>
-<div class="method-note"><article class="card"><h3>What must be true for a causal interpretation?</h3><p>Without the policy, firms with higher and lower pre-reform financial exposure should have followed comparable conditional trends in shadow banking. Firm fixed effects account for persistent differences; year fixed effects absorb common shocks, but neither automatically removes exposure-specific trends.</p></article><article class="card"><div class="eyebrow">Checking the pre-reform trends</div><div class="test-number">p = 0.031</div><p>Our non-demeaned joint test rejects the pre-reform coefficient restrictions at the 5% level. This raises concern about parallel trends, without directly establishing the unobserved post-reform counterfactual. Source: PS3, pp. 5–6.</p></article></div>
-</section>
-<section class="wrap section" id="results">
-<div class="eyebrow">03 / Regression results</div><h2>Replication results and robustness checks</h2>
-<p class="small" style="margin-bottom:18px">Explore how the estimated relationship changes as we add firm characteristics, adjust for different trends, or change the years included in the analysis. The highlighted row measures the estimated change associated with higher pre-reform exposure.</p>
+<div class="timeline"><h3>The policy in time</h3><div aria-label="Study timeline from 2014 through 2023" class="time-grid" role="group"><div class="time-segment"><b>2014–2017</b><span>Pre-reform exposure measured</span></div><div class="time-segment reform"><b>2018</b><span>New asset management rules</span></div><div class="time-segment post"><b>2019–2023</b><span>Remaining post-reform years</span></div></div><p class="time-note">The post-reform indicator includes 2018. The 2014–2019 robustness model ends before COVID-19. Timeline is schematic.</p></div>
+
+<article class="card identification-note"><h3>What must be true for a causal interpretation?</h3><p>Without the policy, firms with higher and lower pre-reform financial exposure should have followed comparable conditional trends in shadow banking. Firm fixed effects account for persistent differences; year fixed effects absorb common shocks, but neither automatically removes exposure-specific trends.</p></article></section><section class="wrap section" id="results">
+<div class="eyebrow">01.3 / Regression results</div><h2>Baseline replication results</h2>
+<p class="small" style="margin-bottom:18px">Explore how the estimated relationship changes as we add firm characteristics. The highlighted row measures the estimated change associated with higher pre-reform exposure.</p>
 <div class="card results-card" id="results-card">
-<div class="results-controls" id="results-controls" hidden>
-<div class="switcher" role="group" aria-label="Choose regression table">
-<button type="button" data-panel="baseline" aria-controls="panel-baseline" aria-pressed="true">Baseline replication</button>
-<button type="button" data-panel="robust" aria-controls="panel-robust" aria-pressed="false">Robustness &amp; extension</button>
-</div>
+<div class="results-controls" hidden="" id="results-controls">
+
 <div class="table-options">
-<label><input type="checkbox" id="show-se" checked> Standard errors</label>
-<label id="controls-option"><input type="checkbox" id="show-controls"> All control coefficients</label>
+<label><input checked="" id="show-se" type="checkbox"/> Standard errors</label>
+<label id="controls-option"><input id="show-controls" type="checkbox"/> All control coefficients</label>
 </div></div>
 <div class="reg-panel" id="panel-baseline"><h3>Baseline replication</h3>
-<div class="table-scroll" tabindex="0" role="region" aria-label="PS3 Table 2 · page 4"><table class="reg-table"><caption>PS3 Table 2 · page 4 · Dependent variable: log of corporate shadow banking activity</caption><thead><tr><th scope="col">Variable</th><th scope="col">(1) No controls</th><th scope="col">(2) + Age, Lev</th><th scope="col">(3) + ROA, ROE, ATO</th><th scope="col">(4) All controls</th></tr></thead><tbody><tr class="key-row"><th scope="row">PreFin × Post</th><td>−1.367<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.245)</span></td><td>−1.052<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.249)</span></td><td>−1.045<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.249)</span></td><td>−1.076<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.249)</span></td></tr>
-<tr class="control-row"><th scope="row">Firm age</th><td aria-label="Not included">—</td><td>0.321<sup class="stars" aria-label="p less than 0.10">*</sup><span class="se">(0.175)</span></td><td>0.353<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.176)</span></td><td>0.404<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.177)</span></td></tr>
-<tr class="control-row"><th scope="row">Leverage</th><td aria-label="Not included">—</td><td>0.882<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.066)</span></td><td>0.935<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.071)</span></td><td>0.894<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.072)</span></td></tr>
-<tr class="control-row"><th scope="row">Return on assets (ROA)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.535<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.252)</span></td><td>−0.398<span class="se">(0.257)</span></td></tr>
-<tr class="control-row"><th scope="row">Return on equity (ROE)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.215<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.102)</span></td><td>0.170<sup class="stars" aria-label="p less than 0.10">*</sup><span class="se">(0.102)</span></td></tr>
-<tr class="control-row"><th scope="row">Asset turnover (ATO)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.242<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.035)</span></td><td>−0.249<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.036)</span></td></tr>
-<tr class="control-row"><th scope="row">Cash flow</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.746<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.128)</span></td></tr>
-<tr class="control-row"><th scope="row">Growth</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.063<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.020)</span></td></tr>
+<div aria-label="PS3 Table 2 · page 4" class="table-scroll" role="region" tabindex="0"><table class="reg-table"><caption>PS3 Table 2 · page 4 · Dependent variable: log of corporate shadow banking activity</caption><thead><tr><th scope="col">Variable</th><th scope="col">(1) No controls</th><th scope="col">(2) + Age, Lev</th><th scope="col">(3) + ROA, ROE, ATO</th><th scope="col">(4) All controls</th></tr></thead><tbody><tr class="key-row"><th scope="row">PreFin × Post</th><td>−1.367<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.245)</span></td><td>−1.052<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.249)</span></td><td>−1.045<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.249)</span></td><td>−1.076<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.249)</span></td></tr>
+<tr class="control-row"><th scope="row">Firm age</th><td aria-label="Not included">—</td><td>0.321<sup aria-label="p less than 0.10" class="stars">*</sup><span class="se">(0.175)</span></td><td>0.353<sup aria-label="p less than 0.05" class="stars">**</sup><span class="se">(0.176)</span></td><td>0.404<sup aria-label="p less than 0.05" class="stars">**</sup><span class="se">(0.177)</span></td></tr>
+<tr class="control-row"><th scope="row">Leverage</th><td aria-label="Not included">—</td><td>0.882<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.066)</span></td><td>0.935<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.071)</span></td><td>0.894<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.072)</span></td></tr>
+<tr class="control-row"><th scope="row">Return on assets (ROA)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.535<sup aria-label="p less than 0.05" class="stars">**</sup><span class="se">(0.252)</span></td><td>−0.398<span class="se">(0.257)</span></td></tr>
+<tr class="control-row"><th scope="row">Return on equity (ROE)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.215<sup aria-label="p less than 0.05" class="stars">**</sup><span class="se">(0.102)</span></td><td>0.170<sup aria-label="p less than 0.10" class="stars">*</sup><span class="se">(0.102)</span></td></tr>
+<tr class="control-row"><th scope="row">Asset turnover (ATO)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.242<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.035)</span></td><td>−0.249<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.036)</span></td></tr>
+<tr class="control-row"><th scope="row">Cash flow</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>−0.746<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.128)</span></td></tr>
+<tr class="control-row"><th scope="row">Growth</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.063<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.020)</span></td></tr>
 <tr class="control-row"><th scope="row">Largest shareholder (Top1)</th><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td aria-label="Not included">—</td><td>0.046<span class="se">(0.130)</span></td></tr>
 <tr class="meta-row"><th scope="row">Firm fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr class="meta-row"><th scope="row">Year fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
@@ -185,8 +209,26 @@ h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em}
 <p class="reg-note">Conventional (non-clustered) standard errors in parentheses. *** p &lt; 0.01; ** p &lt; 0.05; * p &lt; 0.10 (two-sided). A dash means the variable is not included. Each specification uses its own available sample.</p>
 <p class="reg-explain"><strong>What to notice:</strong> The negative association remains across all four specifications. In model (4), a 10-percentage-point higher pre-reform financial asset share corresponds to an estimated 10.2% relative decline in shadow banking after the reform.</p>
 </div>
-<div class="reg-panel" id="panel-robust"><h3>Robustness checks and our extension</h3>
-<div class="table-scroll" tabindex="0" role="region" aria-label="PS3 Table 3 · page 8"><table class="reg-table"><caption>PS3 Table 3 · page 8 · Dependent variable: log of corporate shadow banking activity</caption><thead><tr><th scope="col">Variable</th><th scope="col">(1) Original</th><th scope="col">(2) Trend-adjusted</th><th scope="col">(3) 2014–2019</th><th scope="col">(4) Exclude 2018</th></tr></thead><tbody><tr class="key-row"><th scope="row">PreFin × Post</th><td>−1.076<sup class="stars" aria-label="p less than 0.01">***</sup><span class="se">(0.416)</span></td><td>−0.211<span class="se">(0.550)</span></td><td>−0.653<span class="se">(0.427)</span></td><td>−1.169<sup class="stars" aria-label="p less than 0.05">**</sup><span class="se">(0.455)</span></td></tr>
+
+<p class="reg-note">These tables display already estimated specifications from our report, not newly fitted regressions. The baseline and robustness tables use different standard error methods; compare their precision accordingly.</p>
+<p class="cross-link"><a href="#extension">Continue to the robustness checks and extension →</a></p></div></section></div><div aria-label="Econometric issues" class="site-page" data-page="issues" id="issues"><header class="page-heading"><div class="wrap"><div class="eyebrow">02 / Student replication project</div><h1>Econometric issues</h1><p class="lead">The limitations of the original research design and the concerns identified during our replication.</p></div></header><section class="wrap section" id="pre-trends"><div class="eyebrow">02.1 / Identification</div><h2>Checking the pre-reform trends</h2><div class="method-note diagnostic-grid"><article class="card identification-note"><h3>What must be true for a causal interpretation?</h3><p>Without the policy, firms with higher and lower pre-reform financial exposure should have followed comparable conditional trends in shadow banking. Firm fixed effects account for persistent differences; year fixed effects absorb common shocks, but neither automatically removes exposure-specific trends.</p></article><article class="card"><div class="eyebrow">Checking the pre-reform trends</div><div class="test-number">p = 0.031</div><p>Our non-demeaned joint test rejects the pre-reform coefficient restrictions at the 5% level. This raises concern about parallel trends, without directly establishing the unobserved post-reform counterfactual. Source: PS3, pp. 5–6.</p></article></div></section><section class="wrap section" id="conclusion">
+<div class="eyebrow">02.2 / Assess the evidence</div>
+<h2>Limitations of the original analysis</h2>
+<p class="small conclusion-intro">Our main concern is whether the parallel trends assumption holds. We also found several issues in the replication code and research design that are worth considering before interpreting the estimates.</p>
+<div class="card limits-card">
+<dl class="limits-list">
+<div><dt><span aria-hidden="true" class="limit-index">01</span>Different trends before 2018</dt><dd>Firms with more financial assets may already have been reducing shadow banking faster. Our joint pre-trend test (p = 0.031) raises concerns about the baseline comparison.</dd></div>
+<div><dt><span aria-hidden="true" class="limit-index">02</span>Other economic shocks</dt><dd>Regulatory changes in 2017, the trade war beginning in 2018 and COVID-19 from 2020 complicate attribution. Year fixed effects do not absorb shocks that affect high- and low-exposure firms differently.</dd></div>
+<div><dt><span aria-hidden="true" class="limit-index">03</span>Missing financial activity</dt><dd>The original code replaces missing components of the outcome with zero. If those observations represent unreported activity rather than true zeros, the measure of shadow banking may be distorted. The direction of any resulting bias is uncertain.</dd></div>
+<div><dt><span aria-hidden="true" class="limit-index">04</span>Exposure is not randomly assigned</dt><dd>Firms choose their financial asset holdings. Differences in size, industry or ownership may generate different trends that firm fixed effects alone cannot eliminate.</dd></div>
+
+</dl>
+<details class="replication-detail"><summary>A detail from our replication: the placebo test</summary><p>The paper describes assigning fictitious reform dates to firms. In the supplied code, however, the treatment interaction is shuffled across firm-year observations. These are different exercises: the latter breaks the original panel structure of the treatment. None of the 1,000 shuffled estimates was as extreme as the actual estimate, but this does not resolve the concern about differential pre-trends. We discuss this discrepancy in PS3, pp. 5–6.</p></details>
+<p class="reg-note">Source: PS3 replication report, Sections 5–6, pp. 6–8.</p>
+</div>
+
+</section><div class="wrap page-next"><a href="#extension">Next: Our extension →</a></div></div><div aria-label="Extension" class="site-page" data-page="extension" id="extension"><header class="page-heading"><div class="wrap"><div class="eyebrow">03 / Student replication project</div><h1>Our extension</h1><p class="lead">We add an exposure-specific time trend to the baseline model and examine how sensitive the estimated policy coefficient is to alternative specifications and sample windows.</p></div></header><section class="wrap section" id="extension-model"><div class="eyebrow">03.1 / Model specification</div><h2>Allowing for different trends</h2><div class="card"><p class="small">Define Dᵢₜ = PreFinᵢ × Postₜ and Zᵢₜ = PreFinᵢ × (year − 2014). The trend-adjusted model is:</p><div aria-label="Trend-adjusted regression equation" class="exam-formula">Yᵢₜ = α + βDᵢₜ + δZᵢₜ + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div><p class="small" style="margin-top:12px">The additional term allows the linear time trend to vary with firms’ initial financial exposure.</p></div></section><section class="wrap section" id="robustness"><div class="eyebrow">03.2 / Regression results</div><h2>Robustness checks and our extension</h2><p class="small" style="margin-bottom:18px">Compare the original model, the trend-adjusted model and alternative sample windows.</p><div class="card results-card" id="robustness-card"><div class="results-controls" hidden="" id="robustness-controls"><div class="table-options"><label><input checked="" id="robust-show-se" type="checkbox"/> Standard errors</label></div></div><div class="reg-panel" id="panel-robust"><h3>Robustness checks and our extension</h3>
+<div aria-label="PS3 Table 3 · page 8" class="table-scroll" role="region" tabindex="0"><table class="reg-table"><caption>PS3 Table 3 · page 8 · Dependent variable: log of corporate shadow banking activity</caption><thead><tr><th scope="col">Variable</th><th scope="col">(1) Original</th><th scope="col">(2) Trend-adjusted</th><th scope="col">(3) 2014–2019</th><th scope="col">(4) Exclude 2018</th></tr></thead><tbody><tr class="key-row"><th scope="row">PreFin × Post</th><td>−1.076<sup aria-label="p less than 0.01" class="stars">***</sup><span class="se">(0.416)</span></td><td>−0.211<span class="se">(0.550)</span></td><td>−0.653<span class="se">(0.427)</span></td><td>−1.169<sup aria-label="p less than 0.05" class="stars">**</sup><span class="se">(0.455)</span></td></tr>
 <tr class=""><th scope="row">PreFin × (year − 2014)</th><td aria-label="Not included">—</td><td>−0.152<span class="se">(0.096)</span></td><td aria-label="Not included">—</td><td aria-label="Not included">—</td></tr>
 <tr class="meta-row"><th scope="row">Eight control variables</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
 <tr class="meta-row"><th scope="row">Firm fixed effects</th><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
@@ -195,66 +237,114 @@ h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-.025em}
 <tr class="meta-row"><th scope="row">Firms</th><td>3,008</td><td>3,008</td><td>3,008</td><td>3,008</td></tr></tbody></table></div>
 <p class="reg-note">Firm-clustered standard errors in parentheses for every column. *** p &lt; 0.01; ** p &lt; 0.05; * p &lt; 0.10. All models include the same eight controls. Columns (1) and (2) use an identical sample; columns (3) and (4) change the time window.</p>
 <p class="reg-explain"><strong>What to notice:</strong> Adding an exposure-specific time trend reduces the coefficient from −1.076 to −0.211, and it is no longer statistically significant. The 2014–2019 estimate is also statistically insignificant, while excluding 2018 yields a significant negative estimate. These findings weaken the certainty of a causal interpretation without proving that the reform had no effect.</p>
-</div>
-<p class="reg-note">These switches display already estimated specifications from our report, not newly fitted regressions. The baseline and robustness tables use different standard error methods; compare their precision accordingly.</p>
-</div></section>
-<script>
-(function(){
-const card=document.getElementById('results-card');
-const buttons=Array.from(card.querySelectorAll('[data-panel]'));
-const panels=Array.from(card.querySelectorAll('.reg-panel'));
-const se=document.getElementById('show-se');
-const controls=document.getElementById('show-controls');
-const option=document.getElementById('controls-option');
-function select(key){
-  buttons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.panel===key)));
-  panels.forEach(panel=>{panel.hidden=panel.id!=='panel-'+key;});
-  option.hidden=key!=='baseline';
-}
-function sync(){
-  card.classList.toggle('hide-se',!se.checked);
-  card.classList.toggle('hide-controls',!controls.checked);
-}
-buttons.forEach(button=>button.addEventListener('click',()=>select(button.dataset.panel)));
-se.addEventListener('change',sync);
-controls.addEventListener('change',sync);
-select('baseline');sync();
-document.getElementById('results-controls').hidden=false;
-})();
-</script>
-<section class="wrap section" id="visualization">
-<div class="eyebrow">04 / Explore the evidence</div><h2>Explore the estimated effect</h2>
+</div><p class="reg-note">The baseline and robustness tables use different standard error methods; compare their precision accordingly. <a href="#results">Return to the baseline replication table.</a></p></div></section><section aria-labelledby="finding-title" class="wrap metrics finding-metrics" id="effect-summary">
+<div class="finding-heading"><div class="eyebrow">The central finding</div><h2 id="finding-title">What changes when we add a time trend?</h2><p>Imagine two firms with pre-reform financial asset shares of 15% and 5%. How much more did shadow banking change in the higher-exposure firm after the reform?</p></div>
+<article class="card"><div class="label">Original model</div><div class="metric amber">−10.2%</div><p class="small">Estimated relative change associated with the reform. Approximate 95% interval: −17.2% to −2.6%.</p></article>
+<article class="card"><div class="label">Our trend-adjusted model</div><div class="metric teal">−2.1%</div><p class="small">Estimated relative change after accounting for differential trends. Approximate 95% interval: −12.1% to +9.1%.</p></article>
+<article class="card"><div class="label">Smaller estimated coefficient</div><div class="metric">80.4%</div><p class="small">Reduction in the magnitude of the policy coefficient, not in actual shadow banking activity.</p></article>
+<div class="finding-foot"><p>The estimate becomes much smaller once we account for differential trends. More importantly, the confidence interval now includes zero. We can no longer reject a zero policy coefficient at the 5% level in this specification.</p><p class="finding-source">Illustrative 10-percentage-point exposure gap; both models use the same 27,570 observations. Percentage contrasts and approximate confidence intervals are calculated from PS3 Table 3 using firm-clustered standard errors. <a href="#visualization">Explore other exposure gaps.</a></p></div>
+</section><section class="wrap section" id="visualization">
+<div class="eyebrow">03.3 / Explore the evidence</div><h2>Explore the estimated effect</h2>
 <p class="small" style="margin-bottom:18px">Imagine two otherwise comparable firms with different financial asset shares before the reform. Move the slider to see how each model translates that difference into an estimated relative change in shadow banking after 2018.</p>
 <div class="card viz-card" id="viz-card">
-<div class="viz-controls" id="viz-controls" hidden><div>
-<label class="range-label" for="exposure-gap">Difference in pre-reform financial asset shares <output class="range-value" id="gap-output" for="exposure-gap">10 pp</output></label>
-<input id="exposure-gap" type="range" min="0" max="20" step="1" value="10" aria-describedby="gap-help">
-<div class="range-ticks" aria-hidden="true"><span>0 pp</span><span>5 pp</span><span>10 pp</span><span>15 pp</span><span>20 pp</span></div>
+<div class="viz-controls" hidden="" id="viz-controls"><div>
+<label class="range-label" for="exposure-gap">Difference in pre-reform financial asset shares <output class="range-value" for="exposure-gap" id="gap-output">10 pp</output></label>
+<input aria-describedby="gap-help" id="exposure-gap" max="20" min="0" step="1" type="range" value="10"/>
+<div aria-hidden="true" class="range-ticks"><span>0 pp</span><span>5 pp</span><span>10 pp</span><span>15 pp</span><span>20 pp</span></div>
 <p class="small" id="gap-help" style="margin-top:7px">Example: 15% versus 5% of assets is a 10-percentage-point gap (10 pp).</p>
 </div><div class="viz-options">
-<label><input type="checkbox" id="viz-all"> Include sample-window checks</label>
-<label><input type="checkbox" id="viz-interval" checked> Show 95% confidence intervals</label>
-<button type="button" id="viz-reset" class="viz-reset">Reset view</button>
+<label><input id="viz-all" type="checkbox"/> Include sample-window checks</label>
+<label><input checked="" id="viz-interval" type="checkbox"/> Show 95% confidence intervals</label>
+<button class="viz-reset" id="viz-reset" type="button">Reset view</button>
 </div></div>
 <noscript><p class="small">The default chart compares a 10-percentage-point exposure gap. Enable JavaScript for the interactive controls.</p></noscript>
-<div class="viz-plot" role="group" aria-label="Model comparison: estimated relative change in shadow banking">
-<div class="viz-row" data-model="original" style="--model:#922c40"><div class="viz-name-wrap"><div class="viz-name">Original model</div><div class="viz-detail">Full sample, no exposure-specific trend</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:37.94565589747429%;width:24.433133128927395%"></div><div class="viz-dot" style="left:49.6644532147984%"></div></div><div class="viz-number">−10.2%</div></div>
-<div class="viz-row" data-model="trend" style="--model:#176457"><div class="viz-name-wrap"><div class="viz-name">Trend-adjusted model</div><div class="viz-detail">Full sample, exposure-specific time trend</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:46.51031122285901%;width:35.2512654104417%"></div><div class="viz-dot" style="left:63.18684126148904%"></div></div><div class="viz-number">−2.1%</div></div>
-<div class="viz-row" data-model="early" style="--model:#53618e" hidden><div class="viz-name-wrap"><div class="viz-name">2014–2019 only</div><div class="viz-detail">Pre-COVID sample window</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:43.59600124657462%;width:26.164361172468553%"></div><div class="viz-dot" style="left:56.13106421703493%"></div></div><div class="viz-number">−6.3%</div></div>
-<div class="viz-row" data-model="exclude" style="--model:#735183" hidden><div class="viz-name-wrap"><div class="viz-name">Exclude 2018</div><div class="viz-detail">Reform year omitted</div></div><div class="viz-track" aria-hidden="true"><div class="viz-zero"></div><div class="viz-ci" style="left:35.62799537350241%;width:26.482116904019783%"></div><div class="viz-dot" style="left:48.27902602180031%"></div></div><div class="viz-number">−11.0%</div></div>
-<div class="viz-axis-row" aria-hidden="true"><span></span><div class="viz-axis"><span style="left:0%">-40%</span><span style="left:16.666666666666664%">-30%</span><span style="left:33.33333333333333%">-20%</span><span style="left:50%">-10%</span><span style="left:66.66666666666666%">0%</span><span style="left:83.33333333333334%">+10%</span><span style="left:100%">+20%</span></div><span></span></div>
+<div aria-label="Model comparison: estimated relative change in shadow banking" class="viz-plot" role="group">
+<div class="viz-row" data-model="original" style="--model:#922c40"><div class="viz-name-wrap"><div class="viz-name">Original model</div><div class="viz-detail">Full sample, no exposure-specific trend</div></div><div aria-hidden="true" class="viz-track"><div class="viz-zero"></div><div class="viz-ci" style="left:37.94565589747429%;width:24.433133128927395%"></div><div class="viz-dot" style="left:49.6644532147984%"></div></div><div class="viz-number">−10.2%</div></div>
+<div class="viz-row" data-model="trend" style="--model:#176457"><div class="viz-name-wrap"><div class="viz-name">Trend-adjusted model</div><div class="viz-detail">Full sample, exposure-specific time trend</div></div><div aria-hidden="true" class="viz-track"><div class="viz-zero"></div><div class="viz-ci" style="left:46.51031122285901%;width:35.2512654104417%"></div><div class="viz-dot" style="left:63.18684126148904%"></div></div><div class="viz-number">−2.1%</div></div>
+<div class="viz-row" data-model="early" hidden="" style="--model:#53618e"><div class="viz-name-wrap"><div class="viz-name">2014–2019 only</div><div class="viz-detail">Pre-COVID sample window</div></div><div aria-hidden="true" class="viz-track"><div class="viz-zero"></div><div class="viz-ci" style="left:43.59600124657462%;width:26.164361172468553%"></div><div class="viz-dot" style="left:56.13106421703493%"></div></div><div class="viz-number">−6.3%</div></div>
+<div class="viz-row" data-model="exclude" hidden="" style="--model:#735183"><div class="viz-name-wrap"><div class="viz-name">Exclude 2018</div><div class="viz-detail">Reform year omitted</div></div><div aria-hidden="true" class="viz-track"><div class="viz-zero"></div><div class="viz-ci" style="left:35.62799537350241%;width:26.482116904019783%"></div><div class="viz-dot" style="left:48.27902602180031%"></div></div><div class="viz-number">−11.0%</div></div>
+<div aria-hidden="true" class="viz-axis-row"><span></span><div class="viz-axis"><span style="left:0%">-40%</span><span style="left:16.666666666666664%">-30%</span><span style="left:33.33333333333333%">-20%</span><span style="left:50%">-10%</span><span style="left:66.66666666666666%">0%</span><span style="left:83.33333333333334%">+10%</span><span style="left:100%">+20%</span></div><span></span></div>
 <div class="viz-axis-row"><span></span><div class="viz-axis-title">Estimated relative change (%)</div><span></span></div>
 </div>
-<div class="viz-legend"><span><i class="legend-dot" aria-hidden="true"></i> Model estimate</span><span id="viz-ci-legend"><i class="legend-ci" aria-hidden="true"></i> Approx. 95% confidence interval</span><span><i class="legend-zero" aria-hidden="true"></i> No estimated difference</span></div>
-<p class="viz-readout" id="viz-readout" aria-live="polite" aria-atomic="true"><strong>At a 10 pp gap:</strong> The original model implies a 10.2% relative decline; the trend-adjusted model implies a 2.1% relative decline. The latter confidence interval includes zero.</p>
-<details class="viz-values"><summary>View exact plotted values (rounded)</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Chart data"><table class="reg-table"><caption>Relative change and approximate 95% interval</caption><thead><tr><th scope="col">Model</th><th scope="col">Estimate</th><th scope="col">Lower bound</th><th scope="col">Upper bound</th></tr></thead><tbody><tr data-value="original"><th scope="row">Original model</th><td>−10.2%</td><td>−17.2%</td><td>−2.6%</td></tr>
+<div class="viz-legend"><span><i aria-hidden="true" class="legend-dot"></i> Model estimate</span><span id="viz-ci-legend"><i aria-hidden="true" class="legend-ci"></i> Approx. 95% confidence interval</span><span><i aria-hidden="true" class="legend-zero"></i> No estimated difference</span></div>
+<p aria-atomic="true" aria-live="polite" class="viz-readout" id="viz-readout"><strong>At a 10 pp gap:</strong> The original model implies a 10.2% relative decline; the trend-adjusted model implies a 2.1% relative decline. The latter confidence interval includes zero.</p>
+<details class="viz-values"><summary>View exact plotted values (rounded)</summary><div aria-label="Chart data" class="table-scroll" role="region" tabindex="0"><table class="reg-table"><caption>Relative change and approximate 95% interval</caption><thead><tr><th scope="col">Model</th><th scope="col">Estimate</th><th scope="col">Lower bound</th><th scope="col">Upper bound</th></tr></thead><tbody><tr data-value="original"><th scope="row">Original model</th><td>−10.2%</td><td>−17.2%</td><td>−2.6%</td></tr>
 <tr data-value="trend"><th scope="row">Trend-adjusted model</th><td>−2.1%</td><td>−12.1%</td><td>+9.1%</td></tr>
-<tr data-value="early" hidden><th scope="row">2014–2019 only</th><td>−6.3%</td><td>−13.8%</td><td>+1.9%</td></tr>
-<tr data-value="exclude" hidden><th scope="row">Exclude 2018</th><td>−11.0%</td><td>−18.6%</td><td>−2.7%</td></tr></tbody></table></div></details>
+<tr data-value="early" hidden=""><th scope="row">2014–2019 only</th><td>−6.3%</td><td>−13.8%</td><td>+1.9%</td></tr>
+<tr data-value="exclude" hidden=""><th scope="row">Exclude 2018</th><td>−11.0%</td><td>−18.6%</td><td>−2.7%</td></tr></tbody></table></div></details>
 <p class="reg-note">Source: PS3 Table 3 (p. 8), using firm-clustered standard errors. The outcome is in logs: for an exposure gap of d percentage points, the chart calculates 100 × [exp(β × d/100) − 1]. Approximate 95% bounds transform β ± 1.96 × SE in the same way. Estimates use rounded published coefficients and standard errors. The slider rescales the fitted policy interaction; it does not refit the model, predict actual firm outcomes, or include the separate trend term in the policy contrast.</p>
 <p class="reg-note">A confidence interval spanning zero indicates that the data and model do not rule out no differential policy effect at the 5% level. At zero exposure gap, all model-implied contrasts and their intervals are zero by construction.</p>
-</div></section>
-<script>
+</div></section><section class="wrap section" id="extension-limitations"><div class="eyebrow">03.4 / Limitations</div><h2>Limitations of our extension</h2><div class="card limits-card"><dl class="limits-list"><div><dt>Our extension also has limitations</dt><dd>The added linear trend is estimated over the full period. It could absorb gradual effects of the reform itself, and it may not capture nonlinear shocks. A smaller coefficient is not proof that the policy was ineffective.</dd></div></dl><p class="reg-note">Source: PS3 replication report, Sections 5–6, pp. 6–8.</p></div></section><div class="wrap page-next"><a href="#additional">Next: Additional analysis and practice →</a></div></div><div aria-label="Additional analysis and practice" class="site-page" data-page="additional" id="additional"><header class="page-heading"><div class="wrap"><div class="eyebrow">04 / Student replication project</div><h1>Additional analysis and practice</h1><p class="lead">Our overall interpretation of the findings, directions for further research and practice questions inspired by the course mock exam.</p></div></header><section class="wrap section" id="interpretation"><div class="eyebrow">04.1 / Overall assessment</div><h2>What can we conclude?</h2><article class="card verdict">
+<div class="eyebrow">Our conclusion</div><h3>We reproduce the results, but remain cautious about causality.</h3>
+<div class="verdict-grid">
+<div><h4>Replication</h4><p>Our Python estimates closely match the original coefficients and conventional standard errors. The main negative association is reproducible.</p></div>
+<div><h4>Extension</h4><p>Allowing for different trends changes the estimate considerably, even though we use the same sample and controls.</p></div>
+<div><h4>Interpretation</h4><p>We cannot conclude that the reform had no effect. Our results suggest that the original estimate is sensitive to the assumptions about trends.</p></div>
+</div>
+<p class="verdict-next"><strong>If we had additional data,</strong> we would try to measure firms’ exposure to the specific asset classes affected by the regulation and distinguish its effects from the measures introduced in 2017.</p>
+</article></section><section class="wrap section" id="questions">
+<div class="eyebrow">04.2 / Test your understanding</div>
+<h2>Practice questions</h2>
+<p class="small exam-intro">Three practice questions inspired by the HS 2026 Empirical Methods mock exam, progressing from coefficient interpretation to identification and omitted variable bias. Try answering before revealing the suggested solution. Use the <a href="#robustness">regression table</a> and <a href="#visualization">interactive chart</a> in the Extension tab to check your reasoning afterwards. No calculator is necessary; approximations are sufficient.</p>
+<div class="exam-grid">
+<article class="card exam-question">
+<div class="exam-top"><span class="exam-index">Question 1 · Interpretation</span><span class="exam-points">5 points</span></div>
+<h3>What does the estimated coefficient actually tell us?</h3>
+<p>Consider column (1) of the robustness table. The coefficient on PreFin × Post is −1.076, with a firm-clustered standard error of 0.416. The dependent variable is the natural logarithm of corporate shadow banking activity. Firm A held 15% of its assets in financial assets before the reform; Firm B held 5%.</p>
+<ol type="a">
+<li>For this sub-question, assume the identifying assumptions hold. What is the approximate percentage change in Firm A's shadow banking activity relative to Firm B's change, associated with the policy interaction? Explain your reasoning. <span class="exam-point">[3 points]</span></li>
+<li>Is the coefficient statistically significant at the 5% level? Does statistical significance alone establish that the effect is economically important? Briefly explain. <span class="exam-point">[2 points]</span></li>
+</ol>
+<details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
+<ol type="a"><li>The exposure gap is 0.15 − 0.05 = 0.10. The implied differential log change is −1.076 × 0.10 = −0.1076. Using the small-change approximation, this is about a 10.8% relative decline; the exact log-to-percentage transformation, 100 × [exp(−0.1076) − 1], gives about 10.2%. It is a differential change associated with the policy, not a decline in every firm's activity. <span class="exam-point">[3]</span></li>
+<li>The absolute t-statistic is 1.076 / 0.416 ≈ 2.59, exceeding the approximate 5% two-sided critical value of 1.96. Yes, statistically significant. Economic significance is a separate question: the estimated magnitude must be assessed relative to the context and a realistic exposure gap. <span class="exam-point">[2]</span></li></ol>
+</div></details>
+</article>
+<article class="card exam-question">
+<div class="exam-top"><span class="exam-index">Question 2 · Identification</span><span class="exam-points">7 points</span></div>
+<h3>Do fixed effects solve the identification problem?</h3>
+<p>The baseline specification is:</p>
+<div aria-label="Baseline regression equation" class="exam-formula">Yᵢₜ = α + β(PreFinᵢ × Postₜ) + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
+<p style="margin-top:12px">Here Y is log shadow banking activity, PreFin is the firm's average financial asset share during 2014–2017, Post equals one from 2018 onwards, X contains firm controls, μ denotes firm fixed effects and λ denotes year fixed effects.</p>
+<ol type="a"><li>Explain what the firm and year fixed effects control for. Give one example of each. <span class="exam-point">[3 points]</span></li>
+<li>State the parallel trends assumption in this continuous-exposure setting. Our replication's non-demeaned joint pre-trend test gives p = 0.031. What can you conclude at the 5% significance level? <span class="exam-point">[2 points]</span></li>
+<li>True, False or Uncertain, briefly explaining your answer: “Because we include year fixed effects, the COVID-19 pandemic cannot bias the estimated policy coefficient.” <span class="exam-point">[2 points]</span></li></ol>
+<details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
+<ol type="a"><li>Firm fixed effects absorb additive time-invariant differences, such as a firm's persistent business model. Year fixed effects absorb common additive year shocks, such as a national economic downturn affecting all firms equally. Neither automatically controls for exposure-specific changes over time. <span class="exam-point">[3]</span></li>
+<li>Absent the reform, expected changes in log shadow banking should not systematically differ with pre-reform financial exposure, conditional on the relevant controls. Since 0.031 is below 0.05, we reject the tested joint restrictions on the pre-reform coefficients for that specification. This raises concern about parallel trends; it is not a direct test of unobserved post-reform counterfactuals. <span class="exam-point">[2]</span></li>
+<li>False. If the pandemic affects firms differently according to their pre-reform exposure, the resulting exposure-specific shock is not absorbed by common year fixed effects. It can be correlated with PreFin × Post and bias the estimated coefficient. <span class="exam-point">[2]</span></li></ol>
+</div></details>
+</article>
+<article class="card exam-question">
+<div class="exam-top"><span class="exam-index">Question 3 · Omitted variable bias</span><span class="exam-points">9 points</span></div>
+<h3>Which model would you trust, and why?</h3>
+<p>Imagine that firms with high pre-reform financial exposure were already reducing their shadow banking activity faster than low-exposure firms, even without the regulation. Define Dᵢₜ = PreFinᵢ × Postₜ and Zᵢₜ = PreFinᵢ × (year − 2014). Suppose the trend-adjusted model is:</p>
+<div aria-label="Trend-adjusted regression equation" class="exam-formula">Yᵢₜ = α + βDᵢₜ + δZᵢₜ + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
+<p style="margin-top:12px">Assume for parts (a) and (b) that this model satisfies the conditional mean zero assumption and that D and Z are positively correlated after removing the controls and fixed effects.</p>
+<ol type="a"><li>Using the omitted variable bias formula, sign the potential bias on β̂ if Z is omitted. Clearly state the sign of δ implied by the scenario. <span class="exam-point">[4 points]</span></li>
+<li>Given your answer, what would you expect to happen to β̂ when Z is included? Compare columns (1) and (2) of the robustness table. Is the observed change consistent with your reasoning? <span class="exam-point">[2 points]</span></li>
+<li>For this part, relax the assumptions above. Which specification would you give more weight to, and why? Does the insignificant trend-adjusted coefficient prove the regulation had no effect? Discuss one limitation of the extension. <span class="exam-point">[3 points]</span></li></ol>
+<details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
+<ol type="a"><li>Let D̃ and Z̃ be the residuals of D and Z after projecting each on the included controls and fixed effects. The omitted-variable term is <div class="exam-formula" style="margin:8px 0">Bias = δ × Cov(D̃, Z̃) / Var(D̃)</div> The scenario implies δ &lt; 0, and the assumed partial covariance is positive. The variance is positive, so the bias is negative: the baseline coefficient is too negative under these assumptions. <span class="exam-point">[4]</span></li>
+<li>We expect the policy coefficient to move upward (become less negative) when the trend is included. It moves from −1.076 to −0.211 on the identical sample, a change of +0.865. This is consistent with the predicted direction but does not independently establish the assumptions. <span class="exam-point">[2]</span></li>
+<li>A reasonable answer gives more weight to the trend-adjusted model as a robustness check because differential pre-trends undermine the baseline interpretation. Its clustered t-statistic is about −0.38, so we fail to reject a zero coefficient; this does not prove the effect is zero. One limitation is that a linear exposure-specific trend estimated over the full period may absorb gradual policy effects as well as underlying trends. It also need not capture nonlinear exposure-specific shocks. Alternative preferences are defensible if well justified. <span class="exam-point">[3]</span></li></ol>
+</div></details>
+</article>
+</div>
+<p class="exam-footer">21 suggested practice points in total. Original questions and suggested solutions for this replication project, inspired by the course mock exam format; not official exam questions or an official marking scheme. The pre-trend test is from PS3, pp. 5–6; the model estimates are from PS3, Table 3, p. 8.</p>
+</section><section class="wrap section" id="sources"><div class="eyebrow">04.3 / Sources</div><h2>Paper, data and replication code</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Tables 2 and 3 (pp. 4 and 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section></div><script>(function(){
+const card=document.getElementById('results-card');
+const se=document.getElementById('show-se');
+const controls=document.getElementById('show-controls');
+function sync(){card.classList.toggle('hide-se',!se.checked);card.classList.toggle('hide-controls',!controls.checked);}
+se.addEventListener('change',sync);controls.addEventListener('change',sync);sync();
+document.getElementById('results-controls').hidden=false;
+const robust=document.getElementById('robustness-card');
+const robustSE=document.getElementById('robust-show-se');
+function syncRobust(){robust.classList.toggle('hide-se',!robustSE.checked);}
+robustSE.addEventListener('change',syncRobust);syncRobust();
+document.getElementById('robustness-controls').hidden=false;
+})();</script><script>
 (function(){
 const card=document.getElementById('viz-card');
 const models=[{"id":"original","name":"Original model","b":-1.076,"se":0.416,"color":"#922c40","detail":"Full sample, no exposure-specific trend"},{"id":"trend","name":"Trend-adjusted model","b":-0.211,"se":0.55,"color":"#176457","detail":"Full sample, exposure-specific time trend"},{"id":"early","name":"2014–2019 only","b":-0.653,"se":0.427,"color":"#53618e","detail":"Pre-COVID sample window"},{"id":"exclude","name":"Exclude 2018","b":-1.169,"se":0.455,"color":"#735183","detail":"Reform year omitted"}];
@@ -294,84 +384,23 @@ document.getElementById('viz-reset').addEventListener('click',()=>{slider.value=
 update();
 document.getElementById('viz-controls').hidden=false;
 })();
-</script>
-<section class="wrap section" id="conclusion">
-<div class="eyebrow">05 / Assess the evidence</div>
-<h2>Limitations of the analysis</h2>
-<p class="small conclusion-intro">Our main concern is whether the parallel trends assumption holds. We also found several issues in the replication code and research design that are worth considering before interpreting the estimates.</p>
-<div class="card limits-card">
-<dl class="limits-list">
-<div><dt><span class="limit-index" aria-hidden="true">01</span>Different trends before 2018</dt><dd>Firms with more financial assets may already have been reducing shadow banking faster. Our joint pre-trend test (p = 0.031) raises concerns about the baseline comparison.</dd></div>
-<div><dt><span class="limit-index" aria-hidden="true">02</span>Other economic shocks</dt><dd>Regulatory changes in 2017, the trade war beginning in 2018 and COVID-19 from 2020 complicate attribution. Year fixed effects do not absorb shocks that affect high- and low-exposure firms differently.</dd></div>
-<div><dt><span class="limit-index" aria-hidden="true">03</span>Missing financial activity</dt><dd>The original code replaces missing components of the outcome with zero. If those observations represent unreported activity rather than true zeros, the measure of shadow banking may be distorted. The direction of any resulting bias is uncertain.</dd></div>
-<div><dt><span class="limit-index" aria-hidden="true">04</span>Exposure is not randomly assigned</dt><dd>Firms choose their financial asset holdings. Differences in size, industry or ownership may generate different trends that firm fixed effects alone cannot eliminate.</dd></div>
-<div><dt><span class="limit-index" aria-hidden="true">05</span>Our extension also has limitations</dt><dd>The added linear trend is estimated over the full period. It could absorb gradual effects of the reform itself, and it may not capture nonlinear shocks. A smaller coefficient is not proof that the policy was ineffective.</dd></div>
-</dl>
-<details class="replication-detail"><summary>A detail from our replication: the placebo test</summary><p>The paper describes assigning fictitious reform dates to firms. In the supplied code, however, the treatment interaction is shuffled across firm-year observations. These are different exercises: the latter breaks the original panel structure of the treatment. None of the 1,000 shuffled estimates was as extreme as the actual estimate, but this does not resolve the concern about differential pre-trends. We discuss this discrepancy in PS3, pp. 5–6.</p></details>
-<p class="reg-note">Source: PS3 replication report, Sections 5–6, pp. 6–8.</p>
-</div>
-<article class="card verdict">
-<div class="eyebrow">Our conclusion</div><h3>We reproduce the results, but remain cautious about causality.</h3>
-<div class="verdict-grid">
-<div><h4>Replication</h4><p>Our Python estimates closely match the original coefficients and conventional standard errors. The main negative association is reproducible.</p></div>
-<div><h4>Extension</h4><p>Allowing for different trends changes the estimate considerably, even though we use the same sample and controls.</p></div>
-<div><h4>Interpretation</h4><p>We cannot conclude that the reform had no effect. Our results suggest that the original estimate is sensitive to the assumptions about trends.</p></div>
-</div>
-<p class="verdict-next"><strong>If we had additional data,</strong> we would try to measure firms’ exposure to the specific asset classes affected by the regulation and distinguish its effects from the measures introduced in 2017.</p>
-</article>
-</section>
-<section class="wrap section" id="questions">
-<div class="eyebrow">06 / Test your understanding</div>
-<h2>Practice questions</h2>
-<p class="small exam-intro">Three practice questions inspired by the HS 2026 Empirical Methods mock exam, progressing from coefficient interpretation to identification and omitted variable bias. Try answering before revealing the suggested solution. Use the regression table and chart above to check your reasoning afterwards. No calculator is necessary; approximations are sufficient.</p>
-<div class="exam-grid">
-<article class="card exam-question">
-<div class="exam-top"><span class="exam-index">Question 1 · Interpretation</span><span class="exam-points">5 points</span></div>
-<h3>What does the estimated coefficient actually tell us?</h3>
-<p>Consider column (1) of the robustness table. The coefficient on PreFin × Post is −1.076, with a firm-clustered standard error of 0.416. The dependent variable is the natural logarithm of corporate shadow banking activity. Firm A held 15% of its assets in financial assets before the reform; Firm B held 5%.</p>
-<ol type="a">
-<li>For this sub-question, assume the identifying assumptions hold. What is the approximate percentage change in Firm A's shadow banking activity relative to Firm B's change, associated with the policy interaction? Explain your reasoning. <span class="exam-point">[3 points]</span></li>
-<li>Is the coefficient statistically significant at the 5% level? Does statistical significance alone establish that the effect is economically important? Briefly explain. <span class="exam-point">[2 points]</span></li>
-</ol>
-<details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
-<ol type="a"><li>The exposure gap is 0.15 − 0.05 = 0.10. The implied differential log change is −1.076 × 0.10 = −0.1076. Using the small-change approximation, this is about a 10.8% relative decline; the exact log-to-percentage transformation, 100 × [exp(−0.1076) − 1], gives about 10.2%. It is a differential change associated with the policy, not a decline in every firm's activity. <span class="exam-point">[3]</span></li>
-<li>The absolute t-statistic is 1.076 / 0.416 ≈ 2.59, exceeding the approximate 5% two-sided critical value of 1.96. Yes, statistically significant. Economic significance is a separate question: the estimated magnitude must be assessed relative to the context and a realistic exposure gap. <span class="exam-point">[2]</span></li></ol>
-</div></details>
-</article>
-<article class="card exam-question">
-<div class="exam-top"><span class="exam-index">Question 2 · Identification</span><span class="exam-points">7 points</span></div>
-<h3>Do fixed effects solve the identification problem?</h3>
-<p>The baseline specification is:</p>
-<div class="exam-formula" aria-label="Baseline regression equation">Yᵢₜ = α + β(PreFinᵢ × Postₜ) + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
-<p style="margin-top:12px">Here Y is log shadow banking activity, PreFin is the firm's average financial asset share during 2014–2017, Post equals one from 2018 onwards, X contains firm controls, μ denotes firm fixed effects and λ denotes year fixed effects.</p>
-<ol type="a"><li>Explain what the firm and year fixed effects control for. Give one example of each. <span class="exam-point">[3 points]</span></li>
-<li>State the parallel trends assumption in this continuous-exposure setting. Our replication's non-demeaned joint pre-trend test gives p = 0.031. What can you conclude at the 5% significance level? <span class="exam-point">[2 points]</span></li>
-<li>True, False or Uncertain, briefly explaining your answer: “Because we include year fixed effects, the COVID-19 pandemic cannot bias the estimated policy coefficient.” <span class="exam-point">[2 points]</span></li></ol>
-<details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
-<ol type="a"><li>Firm fixed effects absorb additive time-invariant differences, such as a firm's persistent business model. Year fixed effects absorb common additive year shocks, such as a national economic downturn affecting all firms equally. Neither automatically controls for exposure-specific changes over time. <span class="exam-point">[3]</span></li>
-<li>Absent the reform, expected changes in log shadow banking should not systematically differ with pre-reform financial exposure, conditional on the relevant controls. Since 0.031 is below 0.05, we reject the tested joint restrictions on the pre-reform coefficients for that specification. This raises concern about parallel trends; it is not a direct test of unobserved post-reform counterfactuals. <span class="exam-point">[2]</span></li>
-<li>False. If the pandemic affects firms differently according to their pre-reform exposure, the resulting exposure-specific shock is not absorbed by common year fixed effects. It can be correlated with PreFin × Post and bias the estimated coefficient. <span class="exam-point">[2]</span></li></ol>
-</div></details>
-</article>
-<article class="card exam-question">
-<div class="exam-top"><span class="exam-index">Question 3 · Omitted variable bias</span><span class="exam-points">9 points</span></div>
-<h3>Which model would you trust, and why?</h3>
-<p>Imagine that firms with high pre-reform financial exposure were already reducing their shadow banking activity faster than low-exposure firms, even without the regulation. Define Dᵢₜ = PreFinᵢ × Postₜ and Zᵢₜ = PreFinᵢ × (year − 2014). Suppose the trend-adjusted model is:</p>
-<div class="exam-formula" aria-label="Trend-adjusted regression equation">Yᵢₜ = α + βDᵢₜ + δZᵢₜ + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
-<p style="margin-top:12px">Assume for parts (a) and (b) that this model satisfies the conditional mean zero assumption and that D and Z are positively correlated after removing the controls and fixed effects.</p>
-<ol type="a"><li>Using the omitted variable bias formula, sign the potential bias on β̂ if Z is omitted. Clearly state the sign of δ implied by the scenario. <span class="exam-point">[4 points]</span></li>
-<li>Given your answer, what would you expect to happen to β̂ when Z is included? Compare columns (1) and (2) of the robustness table. Is the observed change consistent with your reasoning? <span class="exam-point">[2 points]</span></li>
-<li>For this part, relax the assumptions above. Which specification would you give more weight to, and why? Does the insignificant trend-adjusted coefficient prove the regulation had no effect? Discuss one limitation of the extension. <span class="exam-point">[3 points]</span></li></ol>
-<details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
-<ol type="a"><li>Let D̃ and Z̃ be the residuals of D and Z after projecting each on the included controls and fixed effects. The omitted-variable term is <div class="exam-formula" style="margin:8px 0">Bias = δ × Cov(D̃, Z̃) / Var(D̃)</div> The scenario implies δ &lt; 0, and the assumed partial covariance is positive. The variance is positive, so the bias is negative: the baseline coefficient is too negative under these assumptions. <span class="exam-point">[4]</span></li>
-<li>We expect the policy coefficient to move upward (become less negative) when the trend is included. It moves from −1.076 to −0.211 on the identical sample, a change of +0.865. This is consistent with the predicted direction but does not independently establish the assumptions. <span class="exam-point">[2]</span></li>
-<li>A reasonable answer gives more weight to the trend-adjusted model as a robustness check because differential pre-trends undermine the baseline interpretation. Its clustered t-statistic is about −0.38, so we fail to reject a zero coefficient; this does not prove the effect is zero. One limitation is that a linear exposure-specific trend estimated over the full period may absorb gradual policy effects as well as underlying trends. It also need not capture nonlinear exposure-specific shocks. Alternative preferences are defensible if well justified. <span class="exam-point">[3]</span></li></ol>
-</div></details>
-</article>
-</div>
-<p class="exam-footer">21 suggested practice points in total. Original questions and suggested solutions for this replication project, inspired by the course mock exam format; not official exam questions or an official marking scheme. The pre-trend test is from PS3, pp. 5–6; the model estimates are from PS3, Table 3, p. 8.</p>
-</section>
-<section class="wrap section" id="sources"><div class="eyebrow">Sources</div><h2>Paper, data and replication code</h2><div class="card citation"><p>Zhou, F.-Y., Xie, T., Zhuang, J., &amp; Zhang, Y. (2026). Does financial regulation inhibit corporate shadow banking? Evidence from China's new asset management regulations. <i>Economic Modelling, 163</i>, 107751. <a href="https://doi.org/10.1016/j.econmod.2026.107751">Original paper</a>.</p><p style="margin-bottom:0">Displayed results: our Empirical Methods Problem Set 3 replication report, Tables 2 and 3 (pp. 4 and 8). <a href="https://github.com/fritzoc/china-shadow-banking-replication">Replication code on GitHub</a>. Coefficients are in log-outcome units; the 80.4% figure compares coefficient magnitudes, not observed shadow banking volumes.</p></div></section>
-</main><footer><div class="wrap footer-inner"><span>University of Zurich · Empirical Methods · HS 2026</span><span>Student group project · Problem Set 4</span></div></footer>
+</script><script>(function(){
+const pages=Array.from(document.querySelectorAll('[data-page]'));
+const links=Array.from(document.querySelectorAll('[data-nav]'));
+let active=null;
+function route(){
+  const hash=location.hash.slice(1);
+  let target=document.getElementById(hash||'home');
+  let page=target&&target.closest('[data-page]');
+  if(!page){page=document.getElementById('home');target=page;}
+  const changed=active!==page.id;
+  pages.forEach(p=>p.hidden=p!==page);
+  links.forEach(a=>{if(a.dataset.nav===page.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  active=page.id;
+  if(target!==page){requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));}
+  else if(changed||hash){window.scrollTo({top:0,behavior:'instant'});}
+}
+window.addEventListener('hashchange',route);route();
+})();</script><script>document.querySelector('.skip').addEventListener('click',function(e){e.preventDefault();const p=document.querySelector('.site-page:not([hidden])');if(p){p.setAttribute('tabindex','-1');p.focus();p.scrollIntoView({block:'start'});}});</script></main><footer><div class="wrap footer-inner"><span>University of Zurich · Empirical Methods · HS 2026</span><span>Student group project · Problem Set 4</span></div></footer>
 </body>
 </html>
