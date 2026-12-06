@@ -292,44 +292,66 @@ nav .links a:hover{text-decoration:none;border-color:#bda0a6}
 <p class="small exam-intro">We have included suggested solutions for each question.</p>
 <div class="exam-grid">
 <article class="card exam-question">
-<div class="exam-top"><span class="exam-index">Question 1 · Interpretation</span></div>
-<h3>How can we interpret the coefficient?</h3>
-<p>In column (1) of the regression table, the coefficent of PreFin × Post is −1.076, while the firm-clustered standard error is 0.416. Suppose then that two firms, A and B had the following asset structure: 15% of Firm A's assets were financial assets while Firm B held 5%.</p>
+<div class="exam-top"><span class="exam-index">Question 1 – Interpretation</span></div>
+<h3>How can we interpret the estimated coefficient?</h3>
+<p>In column (1) of our robustness table, the estimated coefficient of PreFin × Post is −1.076, with a firm-clustered standard error of 0.416.</p>
+<p>Consider two firms, A and B. Before the reform, Firm A held 15% of its assets in financial assets, while Firm B held 5%.</p>
 <ol type="a">
-<li>If the identifying assumptions hold, what is the approximate % change in Firm A's shadow banking activity relative to Firm B? Note that the depenent variable is expressed in logarithms.</li>
-<li>In the given model, is the coefficient statistically significant at the 5% level? If the effect is significant, does it establish economic relevance? </li>
+<li>Assuming that the identifying assumptions hold, what is the approximate percentage change in Firm A's shadow banking activity relative to Firm B's change following the reform? Keep in mind that the dependent variable is expressed in logarithms.</li>
+<li>Is the estimated coefficient statistically significant at the 5% level? Does statistical significance necessarily imply economic significance?</li>
 </ol>
 <details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
-<ol type="a"><li>Notice that the gap between firm A and B is 0.10. Using a small-change approximation, the gap represents approximately a 10.8% relative decline. We can also calculate the exact gap through a log-to-percentage transformation: 100 × [exp(−0.1076) − 1]=10.2%. <span class="exam-point">[3]</span></li>
-<li>As absolute t-statistic is of the estimated coefficient is 1.076 / 0.416 ≈ 2.59, it is indeed statistically significant, exceeding the approximate 5% two-sided critical value of 1.96. At the same time, economic significance is determined by the estimated magnitude of the coefficient rather than statistical significance alone. <span class="exam-point">[2]</span></li></ol>
+<ol type="a">
+<li><p>The difference in financial exposure between the two firms is 0.10. Multiplying this by the estimated coefficient gives:</p>
+<div class="exam-formula" style="margin:8px 0">−1.076 × 0.10 = −0.1076</div>
+<p>Using the change approximation, we obtain a relative decline of approximately 10.8%. Using the exact transformation:</p>
+<div class="exam-formula" style="margin:8px 0">100 × [exp(−0.1076) − 1] ≈ −10.2%</div></li>
+<li><p>The absolute t-statistic is 1.076 / 0.416 ≈ 2.59. Since this exceeds the approximate critical value of 1.96, the coefficient is statistically significant at the 5% level.</p>
+<p>However, this alone does not tell us whether the effect is economically relevant. We also need to consider its magnitude and the economic context.</p></li>
+</ol>
 </div></details>
 </article>
 <article class="card exam-question">
-<div class="exam-top"><span class="exam-index">Question 2 · Identification</span></div>
+<div class="exam-top"><span class="exam-index">Question 2 – Identification</span></div>
 <h3>Do fixed effects solve the identification problem?</h3>
-<p>The baseline specification is:</p>
+<p>Consider the baseline model:</p>
 <div aria-label="Baseline regression equation" class="exam-formula">Yᵢₜ = α + β(PreFinᵢ × Postₜ) + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
-<p style="margin-top:12px">Y is log shadow banking activity, PreFin is the firm's average financial asset share during 2014–2017, Post is a time dummy equal to 1 from 2018 onward, X is a vector of firm controls, μ denotes firm fixed effects and λ denotes year fixed effects.</p>
-<ol type="a"><li>What do year- and firm-fixed effects control for? </li>
-<li>What is the parallel trends assumption?</li>
-<li>True, False or Uncertain: “As we include year fixed effects, the COVID-19 pandemic cannot bias the estimated policy coefficient.” </li></ol>
+<p style="margin-top:12px">Here Y represents log shadow banking activity, PreFin measures the firm's average financial asset share between 2014 and 2017 and Post equals one from 2018 onwards. X contains the control variables, while μ and λ represent firm and year fixed effects.</p>
+<ol type="a">
+<li>What do firm and year fixed effects control for?</li>
+<li>How would you explain the parallel trends assumption in the context of our paper?</li>
+<li><p>True, false or uncertain? Explain your answer.</p><p>“Since we include year fixed effects, the COVID-19 pandemic cannot bias our estimated policy coefficient.”</p></li>
+</ol>
 <details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
-<ol type="a"><li>Firm-fixed effects control for time-invariant differences among firms (for instance, the firm's specialisation) while year-fixed effects control for time-varying differences common to all firms.</li>
-<li> The parallel trend assumption supposes that absent the reform, firms of differing levels of financial exposure would have experienced similar changes in shadow-bank activity.</li>
-<li>False. Year fixed effects control only for common changes among firms. If the pandemic affected different firms differently, year FE do not fully absorb the shock, thus biasing our coefficient of interest.</li></ol>
+<ol type="a">
+<li>Firm fixed effects control for time invariant differences between firms, such as their business specialisation. Year fixed effects account for changes that affect all firms equally in a given year.</li>
+<li>In the absence of the reform we would expect firms with different levels of financial exposure to follow comparable trends in shadow banking activity, conditional on the included controls.</li>
+<li>False! Year fixed effects account for common shocks. However, if the pandemic affected firms differently depending on their financial exposure, these differences could still bias our estimated coefficient.</li>
+</ol>
 </div></details>
 </article>
 <article class="card exam-question">
-<div class="exam-top"><span class="exam-index">Question 3 · Omitted variable bias</span></div>
-<h3>Which model would you trust, and why?</h3>
-<p>Suppose that prior to the reform, firms with higher financial exposure were reducing their shadow-banking activities at a higher rate than low-exposure firms. Controlling for this trend produces the following model:</p>
-<div aria-label="Trend-adjusted regression equation" class="exam-formula">Yᵢₜ = α + βPreFinᵢ × Postₜ + δPreFinᵢ × (year − 2014) + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
-<p style="margin-top:12px">Assume for part (a) that zero-mean conditionality is satisfied and that PreFinᵢ × (year − 2014) and PreFinᵢ × Postₜ are positively correlated.</p>
-<ol type="a"><li>If we omitt the trend adjustment, what is the sign of potential bias on β̂ . What sign will δ have?</li>
-<li>For this part, relax the assumptions above. Do your prefer including a time-trend parameter in the model, and why? Does an insignificant trend-adjusted coefficient prove the regulation had no effect?</li></ol>
+<div class="exam-top"><span class="exam-index">Question 3 – Omitted variable bias</span></div>
+<h3>Which specification would you prefer?</h3>
+<p>Suppose that firms with higher financial exposure were already reducing their shadow banking activities faster than firms with lower exposure before the reform.</p>
+<p>To account for this, we extend the baseline model:</p>
+<div aria-label="Trend-adjusted regression equation" class="exam-formula">Yᵢₜ = α + β(PreFinᵢ × Postₜ) + δPreFinᵢ × (year − 2014) + Xᵢₜ′γ + μᵢ + λₜ + εᵢₜ</div>
+<p style="margin-top:12px">For part (a) assume that the conditional mean zero assumption holds in the extended model and that the policy interaction and the additional trend variable are positively correlated after accounting for the controls and fixed effects.</p>
+<ol type="a">
+<li>What sign would you expect δ to have? Using the omitted variable bias formula, explain in which direction the estimated policy coefficient would be biased if we omitted the additional trend.</li>
+<li>Now relax the assumptions above. Would you prefer the original or the trend adjusted specification? Explain your reasoning. Does our statistically insignificant result establish that the reform had no effect?</li>
+</ol>
 <details class="exam-answer"><summary>Reveal suggested solution</summary><div class="answer-content">
-<ol type="a"><li>Let D̃ and Z̃ be the residuals of PreFinᵢ × Postₜ and PreFinᵢ × (year − 2014) respectively. The omitted-variable bias on PreFinᵢ × Postₜ therefore is <div class="exam-formula" style="margin:8px 0">Bias = δ × Cov(D̃, Z̃) / Var(D̃)</div> The problem setup implies δ &lt; 0 while the covariance between the two terms is positive. Therefore, the bias of the coefficient of interest is negative.</li>
-<li>The trend-controlled model is preferable as a robustness check, as its omission may raise questions about the validity of the estimated results. An insignificant coefficient, while failing to reject the null hypothesis of the true policy effect being zero, does not confirm the null.</li></ol>
+<ol type="a">
+<li><p>Let D̃ and Z̃ denote the policy interaction and the trend variable after removing the effects of the other regressors.</p>
+<p>The omitted variable bias is given by:</p>
+<div class="exam-formula" style="margin:8px 0">Bias = δ × Cov(D̃, Z̃) / Var(D̃)</div>
+<p>Since firms with higher financial exposure were already reducing their shadow banking activities faster we would expect δ to be negative.</p>
+<p>Given the assumed positive covariance, the omitted variable bias is negative. This means that the baseline coefficient would be too negative under these assumptions.</p></li>
+<li><p>We would give considerable weight to the trend adjusted specification because our analysis raises concerns about the parallel trends assumption.</p>
+<p>However, the additional time trend is not necessarily a perfect solution. It could also capture part of the actual policy effect.</p>
+<p>The insignificant coefficient means that we fail to reject the null hypothesis of a zero policy coefficient. But it does not establish that the reform had no effect!!!</p></li>
+</ol>
 </div></details>
 </article>
 </div>
